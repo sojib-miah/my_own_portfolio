@@ -12,7 +12,7 @@ class MenusTableSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('menus')->insert([
+        DB::table('menus')->insertOrIgnore([
             [
                 'id' => 1,
                 'title' => 'Setting',
@@ -116,23 +116,6 @@ class MenusTableSeeder extends Seeder
                 'updated_at' => '2025-11-16 00:09:51',
             ],
             [
-                'id' => 8,
-                'title' => 'Docs',
-                'parent_id' => 1,
-                'route' => 'admin/docs',
-                'permission_class' => '["docs.show"]',
-                'status' => 1,
-                'icon' => 'fas fa-book',
-                'options' => null,
-                'admin_left_section' => 0,
-                'top' => 0,
-                'left' => 1,
-                'footer' => 0,
-                'order_by' => 19,
-                'created_at' => '2025-11-16 00:12:18',
-                'updated_at' => '2025-11-16 00:21:05',
-            ],
-            [
                 'id' => 9,
                 'title' => 'Site Setting',
                 'parent_id' => 1,
@@ -148,40 +131,6 @@ class MenusTableSeeder extends Seeder
                 'order_by' => 18,
                 'created_at' => '2025-11-16 04:41:12',
                 'updated_at' => '2025-11-16 04:41:12',
-            ],
-            [
-                'id' => 10,
-                'title' => 'GrapesJs',
-                'parent_id' => 1,
-                'route' => 'admin/grapesjs',
-                'permission_class' => '["grapjs.create","grapjs.delete","grapjs.edit","grapjs.show"]',
-                'status' => 1,
-                'icon' => 'fas fa-champagne-glasses',
-                'options' => null,
-                'admin_left_section' => 0,
-                'top' => 0,
-                'left' => 1,
-                'footer' => 0,
-                'order_by' => 18,
-                'created_at' => '2025-11-18 05:34:38',
-                'updated_at' => '2025-11-18 05:34:38',
-            ],
-            [
-                'id' => 11,
-                'title' => 'Billing',
-                'parent_id' => 1,
-                'route' => 'admin/billing',
-                'permission_class' => '["billing.create","billing.delete","billing.edit","billing.show"]',
-                'status' => 1,
-                'icon' => 'fas fa-file-invoice-dollar',
-                'options' => null,
-                'admin_left_section' => 0,
-                'top' => 0,
-                'left' => 1,
-                'footer' => 0,
-                'order_by' => 17,
-                'created_at' => '2025-11-18 05:34:38',
-                'updated_at' => '2025-11-18 05:34:38',
             ],
         ]);
     }

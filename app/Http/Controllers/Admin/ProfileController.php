@@ -32,8 +32,8 @@ class ProfileController extends Controller
 
         // Handle password change
         if ($request->filled('old_password') && $request->filled('new_password')) {
-            if (!Hash::check($request->old_password, $user->password)) {
-                return back()->withErrors(['old_password' => 'Old password is incorrect.']);
+            if (! Hash::check($request->old_password, $user->password)) {
+                return back()->withErrors(['old_password' => __('Old password is incorrect.')]);
             }
             $user->password = Hash::make($request->new_password);
         }
@@ -47,6 +47,7 @@ class ProfileController extends Controller
         }
 
         $user->save();
-        return redirect()->route('admin.profile')->with('status', 'Profile updated successfully.');
+
+        return redirect()->route('admin.profile')->with('status', __('Profile updated successfully.'));
     }
 }

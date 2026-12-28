@@ -2,42 +2,27 @@
 
 namespace App\Notifications;
 
-use Illuminate\Broadcasting\PrivateChannel;
+use App\Models\Contact;
 use Illuminate\Notifications\Notification;
 
+/** Tells an admin about a contact form message: kept in the database and pushed to open admin pages. */
 class NewMessageNotification extends Notification
 {
-    protected $message;
-    protected $data;
+    public function __construct(private Contact $contact) {}
 
-    public function __construct(string $message, array $data = [])
+    public function via($notifiable): array
     {
-        $this->message = $message;
-        $this->data = $data;
+        return config('broadcasting.default') === 'pusher' ? ['database', 'broadcast'] : ['database'];
     }
 
-    public function via($notifiable)
+    public function toArray($notifiable): array
     {
-        return ['database'];
-    }
-
-    public function toDatabase($notifiable)
-    {
-        return array_merge([
-            'message' => $this->message,
-            'type' => $this->data['type'] ?? 'custom',
-            'timestamp' => now(),
-        ], $this->data);
+        return [
+            'type' => 'contact',
+            'contact_id' => $this->contact->id,
+            'message' => "New message from {$this->contact->name}",
+            'user_name' => $this->contact->name,
+            'user_email' => $this->contact->email,
+        ];
     }
 }
-
-// $message = 'User ' . $user->name . ' was deleted.';
-// $data = [
-//     'type' => 'delete',
-//     'user_id' => $user->id,
-//     'user_name' => $user->name,
-//     'user_email' => $user->email,
-// ];
-
-// auth()->user()->notify(new NewMessageNotification($message, $data));
-// broadcast(new NewNotificationEvent(auth()->id(), $data));

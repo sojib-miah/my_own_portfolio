@@ -15,6 +15,7 @@ class ForgotPasswordController extends Controller
         if (Auth::check()) {
             return redirect()->route('admin.dashboard');
         }
+
         return Inertia::render('Admin/Auth/ForgotPassword');
     }
 
@@ -25,7 +26,7 @@ class ForgotPasswordController extends Controller
         // }
         $request->validate(['email' => 'required|email|exists:users']);
         Password::sendResetLink($request->only('email'));
-        return back()->with('status', 'Password reset link sent!');
+
+        return back()->with('status', __('Password reset link sent!'));
     }
 }
-

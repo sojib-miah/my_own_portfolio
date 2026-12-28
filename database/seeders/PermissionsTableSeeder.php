@@ -12,7 +12,7 @@ class PermissionsTableSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('permissions')->insert([
+        DB::table('permissions')->insertOrIgnore([
             ['id' => 1,  'name' => 'permission.show',   'guard_name' => 'web', 'created_at' => '2025-11-11 04:25:54', 'updated_at' => '2025-11-15 23:41:24'],
             ['id' => 2,  'name' => 'permission.create', 'guard_name' => 'web', 'created_at' => '2025-11-11 05:05:12', 'updated_at' => '2025-11-15 23:42:18'],
             ['id' => 3,  'name' => 'permission.update', 'guard_name' => 'web', 'created_at' => '2025-11-11 05:08:08', 'updated_at' => '2025-11-15 23:41:02'],
@@ -31,12 +31,7 @@ class PermissionsTableSeeder extends Seeder
             ['id' => 16, 'name' => 'user.update',       'guard_name' => 'web', 'created_at' => '2025-11-15 23:54:51', 'updated_at' => '2025-11-16 00:08:59'],
             ['id' => 17, 'name' => 'user.delete',       'guard_name' => 'web', 'created_at' => '2025-11-15 23:54:57', 'updated_at' => '2025-11-16 00:08:50'],
             ['id' => 18, 'name' => 'setting.show',      'guard_name' => 'web', 'created_at' => '2025-11-16 00:07:52', 'updated_at' => '2025-11-16 00:07:52'],
-            ['id' => 19, 'name' => 'docs.show',         'guard_name' => 'web', 'created_at' => '2025-11-16 00:15:56', 'updated_at' => '2025-11-16 00:15:56'],
             ['id' => 20, 'name' => 'show.sitesetting',  'guard_name' => 'web', 'created_at' => '2025-11-16 04:29:59', 'updated_at' => '2025-11-16 04:29:59'],
-            ['id' => 60, 'name' => 'grapjs.show',       'guard_name' => 'web', 'created_at' => '2025-11-18 05:29:43', 'updated_at' => '2025-11-18 05:29:43'],
-            ['id' => 61, 'name' => 'grapjs.edit',       'guard_name' => 'web', 'created_at' => '2025-11-18 05:29:58', 'updated_at' => '2025-11-18 05:29:58'],
-            ['id' => 62, 'name' => 'grapjs.create',     'guard_name' => 'web', 'created_at' => '2025-11-18 05:30:12', 'updated_at' => '2025-11-18 05:30:12'],
-            ['id' => 63, 'name' => 'grapjs.delete',     'guard_name' => 'web', 'created_at' => '2025-11-18 05:30:22', 'updated_at' => '2025-11-18 05:30:22'],
         ]);
     }
 }

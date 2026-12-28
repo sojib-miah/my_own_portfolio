@@ -3,7 +3,7 @@
     <button
       @click="visible = true"
       class="btn rounded-full"
-      title="Accessibility"
+      :title="$t('Accessibility')"
     >
       <i class="fa-solid fa-wheelchair"></i>
     </button>
@@ -17,38 +17,38 @@
       aria-labelledby="accessibility-title"
     >
       <div class="flex justify-between items-center mb-6">
-        <h2 id="accessibility-title" class="text-xl font-semibold">Accessibility & Theme</h2>
+        <h2 id="accessibility-title" class="text-xl font-semibold">{{ $t("Accessibility & Theme") }}</h2>
         <button @click="visible = false" class="px-2 py-1 rounded hover:bg-gray-200 transition">✕</button>
       </div>
 
       <div class="space-y-6">
         <div>
           <label class="flex items-center justify-between">
-            <span class="font-medium">Dark Mode</span>
+            <span class="font-medium">{{ $t("Dark Mode") }}</span>
             <input type="checkbox" v-model="darkMode" class="form-checkbox h-5 w-5" />
           </label>
-          <p class="text-sm text-gray-500 mt-1">Toggle site-wide dark mode.</p>
+          <p class="text-sm text-gray-500 mt-1">{{ $t("Toggle site-wide dark mode.") }}</p>
         </div>
 
         <div>
-          <label class="block font-medium mb-2">Font Size</label>
+          <label class="block font-medium mb-2">{{ $t("Font Size") }}</label>
           <select v-model="fontSize" class="w-full p-2 border rounded">
-            <option value="text-sm">Small</option>
-            <option value="text-base">Medium</option>
-            <option value="text-lg">Large</option>
-            <option value="text-xl">Extra Large</option>
+            <option value="text-sm">{{ $t("Small") }}</option>
+            <option value="text-base">{{ $t("Medium") }}</option>
+            <option value="text-lg">{{ $t("Large") }}</option>
+            <option value="text-xl">{{ $t("Extra Large") }}</option>
           </select>
-          <p class="text-sm text-gray-500 mt-1">Adjust base font size across the site.</p>
+          <p class="text-sm text-gray-500 mt-1">{{ $t("Adjust base font size across the site.") }}</p>
         </div>
 
         <div>
-          <label class="block font-medium mb-2">Layout</label>
+          <label class="block font-medium mb-2">{{ $t("Layout") }}</label>
           <div class="grid grid-cols-1 gap-2">
             <button @click="layout = 'layout-default'" :class="layoutButtonClass('layout-default')">
               <div class="flex justify-between items-center">
                 <div>
-                  <div class="font-semibold">Default</div>
-                  <div class="text-sm text-gray-500">Standard spacing and padding.</div>
+                  <div class="font-semibold">{{ $t("Default") }}</div>
+                  <div class="text-sm text-gray-500">{{ $t("Standard spacing and padding.") }}</div>
                 </div>
                 <div class="ml-2 w-16 h-10 bg-gray-500 flex items-center justify-center">A</div>
               </div>
@@ -57,8 +57,8 @@
             <button @click="layout = 'layout-compact'" :class="layoutButtonClass('layout-compact')">
               <div class="flex justify-between items-center">
                 <div>
-                  <div class="font-semibold">Compact</div>
-                  <div class="text-sm text-gray-500">Tighter spacing for dense screens.</div>
+                  <div class="font-semibold">{{ $t("Compact") }}</div>
+                  <div class="text-sm text-gray-500">{{ $t("Tighter spacing for dense screens.") }}</div>
                 </div>
                 <div class="ml-2 w-16 h-10 bg-gray-500 flex items-center justify-center">A</div>
               </div>
@@ -67,8 +67,8 @@
             <button @click="layout = 'layout-spacious'" :class="layoutButtonClass('layout-spacious')">
               <div class="flex justify-between items-center">
                 <div>
-                  <div class="font-semibold">Spacious</div>
-                  <div class="text-sm text-gray-500">More padding for readability.</div>
+                  <div class="font-semibold">{{ $t("Spacious") }}</div>
+                  <div class="text-sm text-gray-500">{{ $t("More padding for readability.") }}</div>
                 </div>
                 <div class="ml-2 w-16 h-10 bg-gray-500 flex items-center justify-center">A</div>
               </div>
@@ -77,34 +77,34 @@
         </div>
 
         <div>
-          <h3 class="font-medium text-lg mb-2">Theme Colors</h3>
+          <h3 class="font-medium text-lg mb-2">{{ $t("Theme Colors") }}</h3>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label>Sidebar BG</label>
+              <label>{{ $t("Sidebar BG") }}</label>
               <input type="color" v-model="sidebarBg" @input="updateTheme" class="w-full h-8 border rounded"/>
             </div>
             <div>
-              <label>Sidebar Text</label>
+              <label>{{ $t("Sidebar Text") }}</label>
               <input type="color" v-model="sidebarText" @input="updateTheme" class="w-full h-8 border rounded"/>
             </div>
             <div>
-              <label>Button BG</label>
+              <label>{{ $t("Button BG") }}</label>
               <input type="color" v-model="btnBg" @input="updateTheme" class="w-full h-8 border rounded"/>
             </div>
             <div>
-              <label>Button Text</label>
+              <label>{{ $t("Button Text") }}</label>
               <input type="color" v-model="btnText" @input="updateTheme" class="w-full h-8 border rounded"/>
             </div>
             <div>
-              <label>Button Hover</label>
+              <label>{{ $t("Button Hover") }}</label>
               <input type="color" v-model="btnHover" @input="updateTheme" class="w-full h-8 border rounded"/>
             </div>
           </div>
         </div>
 
         <div class="space-y-2">
-          <button @click="resetDefaults" class="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded transition">Reset Accessibility</button>
-          <button @click="resetTheme" class="btn-success">Reset Theme</button>
+          <button @click="resetDefaults" class="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded transition">{{ $t("Reset Accessibility") }}</button>
+          <button @click="resetTheme" class="btn-success">{{ $t("Reset Theme") }}</button>
           <CacheClear/>
         </div>
       </div>

@@ -34,8 +34,7 @@ class ResetPasswordController extends Controller
         );
 
         return $status === Password::PASSWORD_RESET
-            ? redirect()->route('login')->with('status', 'Password reset successful!')
+            ? redirect()->route('login')->with('status', __('Password reset successful!'))
             : back()->withErrors(['email' => __($status)]);
     }
 }
-

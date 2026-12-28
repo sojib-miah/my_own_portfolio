@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use Spatie\Permission\Models\Role;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class RoleController extends Controller
 {
@@ -15,14 +15,14 @@ class RoleController extends Controller
 
     public function index(Request $request)
     {
- 
+
         $this->authorize('role.show');
 
         $query = Role::with('permissions');
         $permissions = Permission::all();
 
         if ($request->search) {
-            $query->where('name', 'like', '%' . $request->search . '%');
+            $query->where('name', 'like', '%'.$request->search.'%');
         }
 
         if ($request->role) {
@@ -40,39 +40,42 @@ class RoleController extends Controller
 
     public function store(Request $request)
     {
-         $this->authorize('role.create');
+        $this->authorize('role.create');
 
         $request->validate([
-            'name' => 'required|unique:roles,name',
-            'permissions' => 'array',
+            'name' => 'required|string|max:125|unique:roles,name',
+            'permissions' => 'nullable|array',
+            'permissions.*' => 'string|exists:permissions,name',
         ]);
 
         $role = Role::create(['name' => $request->name]);
-        $role->syncPermissions($request->permissions);
+        $role->syncPermissions($request->permissions ?? []);
 
-        return redirect()->back()->with('status', 'Role created!');
+        return redirect()->back()->with('status', __('Role created!'));
     }
 
     public function update(Request $request, Role $role)
     {
-         $this->authorize('role.update');
+        $this->authorize('role.update');
 
         $request->validate([
-            'name' => 'required|unique:roles,name,' . $role->id,
-            'permissions' => 'array',
+            'name' => 'required|string|max:125|unique:roles,name,'.$role->id,
+            'permissions' => 'nullable|array',
+            'permissions.*' => 'string|exists:permissions,name',
         ]);
 
         $role->update(['name' => $request->name]);
-        $role->syncPermissions($request->permissions);
+        $role->syncPermissions($request->permissions ?? []);
 
-        return redirect()->back()->with('status', 'Role updated!');
+        return redirect()->back()->with('status', __('Role updated!'));
     }
 
     public function destroy(Role $role)
     {
-         $this->authorize('role.delete');
-         
+        $this->authorize('role.delete');
+
         $role->delete();
-        return redirect()->back()->with('status', 'Role deleted!');
+
+        return redirect()->back()->with('status', __('Role deleted!'));
     }
 }

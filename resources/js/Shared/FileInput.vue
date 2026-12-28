@@ -87,9 +87,8 @@ function removeFile() {
 
             <div class="p-4 text-center text-gray-500 text-sm">
                 <p v-if="!fileName">
-                    Drag & drop or
-                    <span class="underline text-blue-600">browse</span> to
-                    upload
+                    {{ $t("Drag & drop or") }}
+                    <span class="underline text-blue-600">{{ $t("browse") }}</span> {{ $t("to upload") }}
                 </p>
                 <p v-else class="text-xs text-gray-700 font-medium">
                     {{ fileName }}

@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
                 type="text"
                 v-model="search"
                 ref="searchInputRef"
-                placeholder="Search icons..."
+                :placeholder="$t('Search icons...')"
                 class="w-full px-3 py-2 border-b"
                 autofocus
             />

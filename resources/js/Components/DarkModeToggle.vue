@@ -27,7 +27,7 @@ onMounted(() => {
     <button
         @click="toggleQuickDark"
         class="mb-1 btn rounded-full fw-normal shadow-lg"
-        title="Toggle Dark Mode"
+        :title="$t('Toggle Dark Mode')"
     >
         <i :class="darkMode ? 'fas fa-sun' : 'fas fa-moon'"></i>
     </button>

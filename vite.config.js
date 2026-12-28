@@ -6,7 +6,10 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
     plugins: [
         laravel({
+            // Two separate bundles: the public site never downloads admin code.
             input: [
+                "resources/css/site.css",
+                "resources/js/site.js",
                 "resources/css/app.css",
                 "resources/js/app.js",
             ],
@@ -15,11 +18,5 @@ export default defineConfig({
         vue(),
         tailwindcss(),
     ],
-    // base: "/",
-
-    // build: {
-    //     outDir: "public/build",
-    //     manifest: true,
-    //     emptyOutDir: true,
-    // },
+    resolve: { alias: { "@": "/resources/js" } },
 });

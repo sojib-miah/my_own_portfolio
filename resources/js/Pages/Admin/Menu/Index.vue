@@ -9,6 +9,7 @@ import SelectInput from "@/Shared/SelectInput.vue";
 import IconPicker from "@/Shared/IconPicker.vue";
 import Pagination from "@/Shared/Pagination.vue";
 import Breadcrumb from "@/Shared/Breadcrumb.vue";
+import { t } from "@/lang";
 
 const props = defineProps({
     menuList: Object,
@@ -72,7 +73,7 @@ function edit(menu) {
 }
 
 function remove(menu) {
-    if (confirm("Delete this menu?")) {
+    if (confirm(t("Delete this menu?"))) {
         form.delete(`/admin/menus/${menu.id}`);
     }
 }
@@ -102,7 +103,7 @@ function highlight(text) {
 // search place holder type
 const animatedPlaceholder = ref("");
 
-const placeholderText = "Search Menu...";
+const placeholderText = t("Search Menu...");
 let intervalId;
 
 onMounted(() => {
@@ -133,7 +134,7 @@ onUnmounted(() => {
 
 <template>
     <div>
-        <Head title="Menu Page" />
+        <Head :title="$t('Menu Page')" />
         <FlashMessage
             v-if="$page.props.flash?.status"
             :message="$page.props.flash.status"
@@ -147,7 +148,7 @@ onUnmounted(() => {
                     class="bg-white shadow rounded p-6 w-2/3 h-fit border border-gray-300"
                 >
                     <div class="flex justify-between items-center mb-4">
-                        <h2 class="text-lg font-semibold w-1/3"><i class="fa-solid fa-list"></i> All Menus</h2>
+                        <h2 class="text-lg font-semibold w-1/3"><i class="fa-solid fa-list"></i> {{ $t("All Menus") }}</h2>
                         <div class="w-2/3">
                             <SearchFilter
                                 v-model="search"
@@ -164,20 +165,20 @@ onUnmounted(() => {
                             <thead class="bg-gray-100">
                                 <tr>
                                     <th class="px-4 py-2 text-left">#</th>
-                                    <th class="px-4 py-2 text-left">Title</th>
-                                    <th class="px-4 py-2 text-left">Parent</th>
-                                    <th class="px-4 py-2 text-left">Route</th>
+                                    <th class="px-4 py-2 text-left">{{ $t("Title") }}</th>
+                                    <th class="px-4 py-2 text-left">{{ $t("Parent") }}</th>
+                                    <th class="px-4 py-2 text-left">{{ $t("Route") }}</th>
                                     <th class="px-4 py-2 text-left">
-                                        Permissions
+                                        {{ $t("Permissions") }}
                                     </th>
-                                    <th class="px-4 py-2 text-left">Status</th>
-                                    <th class="px-4 py-2 text-left">Icon</th>
+                                    <th class="px-4 py-2 text-left">{{ $t("Status") }}</th>
+                                    <th class="px-4 py-2 text-left">{{ $t("Icon") }}</th>
                                     <!-- <th class="px-4 py-2 text-left">Admin Left</th> -->
-                                    <th class="px-4 py-2 text-left">Top</th>
-                                    <th class="px-4 py-2 text-left">Left</th>
-                                    <th class="px-4 py-2 text-left">Footer</th>
-                                    <th class="px-4 py-2 text-left">Order</th>
-                                    <th class="px-4 py-2 text-left">Actions</th>
+                                    <th class="px-4 py-2 text-left">{{ $t("Top") }}</th>
+                                    <th class="px-4 py-2 text-left">{{ $t("Left") }}</th>
+                                    <th class="px-4 py-2 text-left">{{ $t("Footer") }}</th>
+                                    <th class="px-4 py-2 text-left">{{ $t("Order") }}</th>
+                                    <th class="px-4 py-2 text-left">{{ $t("Actions") }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -186,7 +187,7 @@ onUnmounted(() => {
                                     :key="menu.id"
                                     class="border-t border-gray-400 hover:bg-gray-50"
                                 >
-                                    <td class="px-4 py-2">{{ i + 1 }}</td>
+                                    <td class="px-4 py-2">{{ $n(i + 1) }}</td>
                                     <td
                                         class="px-4 py-2"
                                         v-html="highlight(menu.title)"
@@ -291,31 +292,31 @@ onUnmounted(() => {
                 >
                     <h2 class="text-lg font-semibold mb-4">
                         <i :class="editing ? 'fa fa-pencil' : 'fa fa-plus'"></i>
-                        {{ editing ? 'Edit' : 'Create' }} Menu
+                        {{ $t(editing ? "Edit menu" : "Create menu") }}
                     </h2>
                     <form @submit.prevent="submit" class="space-y-4">
                         <TextInput
                             id="title"
-                            label="Title"
+                            :label="$t('Title')"
                             v-model="form.title"
                             :error="form.errors.title"
-                            placeholder="Title..."
+                            :placeholder="$t('Title...')"
                             @input="form.errors.title = null"
                         />
                         <TextInput
                             id="route"
-                            label="Route/URL"
+                            :label="$t('Route/URL')"
                             v-model="form.route"
                             :error="form.errors.route"
-                            placeholder="Route/URL..."
+                            :placeholder="$t('Route/URL...')"
                             @input="form.errors.route = null"
                         />
 
                         <SelectInput
                             v-model="form.parent_id"
                             :options="allMenus"
-                            label="Parent Menu"
-                            placeholder="Select Parent Menu..."
+                            :label="$t('Parent Menu')"
+                            :placeholder="$t('Select Parent Menu...')"
                             :error="form.errors.parent_id"
                         />
 
@@ -323,9 +324,9 @@ onUnmounted(() => {
                         <SelectInput
                             v-model="form.permission_class"
                             :options="allPermissions"
-                            label="Permissions"
+                            :label="$t('Permissions')"
                             multiple
-                            placeholder="Select permissions..."
+                            :placeholder="$t('Select permissions...')"
                             :error="form.errors.permission_class"
                         />
 
@@ -333,7 +334,7 @@ onUnmounted(() => {
                         <div class="grid grid-cols-2 gap-2">
                             <label>
                                 <input type="checkbox" v-model="form.status" />
-                                Status
+                                {{ $t("Status") }}
                             </label>
                             <!-- <label>
                                 <input
@@ -344,31 +345,31 @@ onUnmounted(() => {
                             </label> -->
                             <label>
                                 <input type="checkbox" v-model="form.top" />
-                                Top
+                                {{ $t("Top") }}
                             </label>
                             <label>
                                 <input type="checkbox" v-model="form.left" />
-                                Left
+                                {{ $t("Left") }}
                             </label>
                             <label>
                                 <input type="checkbox" v-model="form.footer" />
-                                Footer
+                                {{ $t("Footer") }}
                             </label>
                         </div>
 
                         <IconPicker
                             v-model="form.icon"
-                            label="Icon"
-                            placeholder="Select an icon..."
+                            :label="$t('Icon')"
+                            :placeholder="$t('Select an icon...')"
                             :error="form.errors.icon"
                         />
 
                         <TextInput
                             id="order_by"
-                            label="Order"
+                            :label="$t('Order')"
                             v-model="form.order_by"
                             :error="form.errors.order_by"
-                            placeholder="Order number..."
+                            :placeholder="$t('Order number...')"
                             @input="form.errors.order_by = null"
                         />
 
@@ -379,13 +380,11 @@ onUnmounted(() => {
                             :disabled="form.processing"
                         >
                             <span>
-                                {{
-                                    form.processing
+                                {{ $t(form.processing
                                         ? "Processing..."
                                         : editing
                                         ? "Update"
-                                        : "Create"
-                                }}
+                                        : "Create") }}
                             </span>
                             <span v-if="form.processing" class="spinner"></span>
                         </button>

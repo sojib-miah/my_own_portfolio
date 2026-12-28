@@ -12,11 +12,11 @@ function submit() {
 </script>
 
 <template>
-    <Head title="ForgetPassword Page" />
+    <Head :title="$t('ForgetPassword Page')" />
     <div class="min-h-screen flex items-center justify-center bg-gray-300">
         <div class="w-full max-w-md bg-white shadow-md rounded-lg p-8">
             <h2 class="text-2xl font-bold text-center text-gray-700 mb-6">
-                Forgot Password
+                {{ $t("Forgot Password") }}
             </h2>
             <FlashMessage
                 v-if="$page.props.flash?.status"
@@ -38,11 +38,11 @@ function submit() {
             <form @submit.prevent="submit">
                 <div class="mb-4">
                     <TextInput
-                        label="Email"
+                        :label="$t('Email')"
                         type="email"
                         v-model="form.email"
                         :error="form.errors.email"
-                        placeholder="Enter your email"
+                        :placeholder="$t('Enter your email')"
                         @input="form.errors.email = null"
                     />
                 </div>
@@ -50,8 +50,7 @@ function submit() {
                     <Link
                         :href="route('login')"
                         class="underline hover:text-indigo-500"
-                        ><i class="fa-solid fa-left-long"></i> Back To
-                        Login</Link
+                        ><i class="fa-solid fa-left-long"></i> {{ $t("Back To Login") }}</Link
                     >
                     <button
                         type="submit"
@@ -59,11 +58,9 @@ function submit() {
                         :class="{ 'btn-spinner': form.processing }"
                         :disabled="form.processing"
                     >
-                        <span>{{
-                            form.processing
+                        <span>{{ $t(form.processing
                                 ? "Send Reset Link..."
-                                : "Send Reset Link"
-                        }}</span>
+                                : "Send Reset Link") }}</span>
                         <span v-if="form.processing" class="spinner"></span>
                     </button>
                 </div>

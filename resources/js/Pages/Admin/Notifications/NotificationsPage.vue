@@ -1,45 +1,26 @@
 <script setup>
-import { Head, usePage } from '@inertiajs/vue3';
+import { Head } from "@inertiajs/vue3";
 import Breadcrumb from "@/Shared/Breadcrumb.vue";
-import FlashMessage from "@/Shared/FlashMessage.vue";
 import Layout from "@/Shared/Layout.vue";
+import { dateTime } from "@/lang";
 
-const { props } = usePage();
-const notifications = props.notifications;
+defineProps({ notifications: Array });
 </script>
 
 <template>
-  <Layout>
-    <Head title="Notifications" />
-    <Breadcrumb />
-
-    <FlashMessage
-      v-if="$page.props.flash?.status"
-      :message="$page.props.flash.status"
-      type="success"
-    />
-
-    <div class="p-6">
-      <h1 class="text-2xl font-bold mb-4">Notifications</h1>
-      <ul>
-        <li
-          v-for="notification in notifications"
-          :key="notification.id"
-          class="mb-4 p-4 border rounded shadow-sm bg-white"
-        >
-          <p class="font-semibold text-blue-600">{{ notification.data.message }}</p>
-          <p class="text-sm text-gray-600">Type: {{ notification.data.type }}</p>
-
-          <div v-if="notification.data.user_name">
-            <p class="text-sm">User: {{ notification.data.user_name }}</p>
-            <p class="text-sm">Email: {{ notification.data.user_email }}</p>
-          </div>
-
-          <p class="text-xs text-gray-500">
-            {{ new Date(notification.created_at).toLocaleString() }}
-          </p>
-        </li>
-      </ul>
-    </div>
-  </Layout>
+    <Layout>
+        <Head :title="$t('Notifications')" />
+        <Breadcrumb />
+        <div class="bg-white shadow rounded p-6 border border-gray-300">
+            <h1 class="text-xl font-bold mb-4">{{ $t("Notifications") }}</h1>
+            <p v-if="!notifications.length" class="text-gray-700">{{ $t("Nothing here yet.") }}</p>
+            <ul>
+                <li v-for="{ id, data, created_at } in notifications" :key="id" class="mb-4 p-4 border border-gray-300 rounded">
+                    <p class="font-semibold text-indigo-700">{{ data.user_name ? $t("New message from :name", { name: data.user_name }) : data.message }}</p>
+                    <a v-if="data.user_email" :href="`mailto:${data.user_email}`" class="text-sm hover:underline">{{ data.user_email }}</a>
+                    <p class="text-sm text-gray-600">{{ dateTime(created_at) }}</p>
+                </li>
+            </ul>
+        </div>
+    </Layout>
 </template>

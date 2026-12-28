@@ -41,7 +41,6 @@ const breadcrumbs = computed(() => {
         const isLast = idx === segments.value.length - 1;
 
         const overrideByPath = props.overrides[path];
-        const overrideByRouteName = props.routeNameOverrides?.[null];
 
         let label =
             typeof overrideByPath === "object" && overrideByPath.label
@@ -69,13 +68,13 @@ const breadcrumbs = computed(() => {
 <template>
     <nav
         class="text-lg font-robo mb-4 text-gray-600 flex items-center gap-2"
-        aria-label="Breadcrumb"
+        :aria-label="$t('Breadcrumb')"
     >
-        <Link href="/" class="hover:underline text-indigo-600">Home</Link>
+        <Link href="/" class="hover:underline text-indigo-600">{{ $t("Home") }}</Link>
         <span>/</span>
 
         <template v-if="breadcrumbs.length === 0">
-            <span class="text-gray-800 font-semibold">Home</span>
+            <span class="text-gray-800 font-semibold">{{ $t("Home") }}</span>
         </template>
 
         <template v-else>
@@ -88,13 +87,11 @@ const breadcrumbs = computed(() => {
                         :href="crumb.href"
                         class="text-indigo-600 hover:underline"
                     >
-                        {{ crumb.label }}
+                        {{ $t(crumb.label) }}
                     </Link>
                 </template>
                 <template v-else>
-                    <span>{{
-                        crumb.label
-                    }}</span>
+                    <span>{{ $t(crumb.label) }}</span>
                 </template>
                 <span v-if="i < breadcrumbs.length - 1">/</span>
             </template>

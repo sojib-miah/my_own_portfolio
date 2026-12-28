@@ -8,6 +8,8 @@ defineOptions({
     layout: null,
 });
 
+defineProps({ canRegister: Boolean });
+
 const form = useForm({
     login: "",
     password: "",
@@ -20,11 +22,11 @@ function submit() {
 </script>
 
 <template>
-    <Head title="Login Page" />
+    <Head :title="$t('Login Page')" />
     <div class="min-h-screen flex items-center justify-center bg-gray-300">
         <div class="w-full max-w-md bg-white shadow-md rounded-lg p-8">
             <h2 class="text-2xl font-bold text-center text-gray-700 mb-6">
-                Login to Your Account
+                {{ $t("Login to Your Account") }}
             </h2>
             <FlashMessage
                 v-if="$page.props.flash?.status"
@@ -47,10 +49,10 @@ function submit() {
                 <div class="mb-4">
                     <TextInput
                         id="login"
-                        label="Username or Email"
+                        :label="$t('Username or Email')"
                         v-model="form.login"
                         :error="form.errors.login"
-                        placeholder="Enter your username or email"
+                        :placeholder="$t('Enter your username or email')"
                         @input="form.errors.login = null"
                     />
                 </div>
@@ -58,11 +60,11 @@ function submit() {
                 <div class="mb-6">
                     <TextInput
                         id="password"
-                        label="Password"
+                        :label="$t('Password')"
                         type="password"
                         v-model="form.password"
                         :error="form.errors.password"
-                        placeholder="Enter your password"
+                        :placeholder="$t('Enter your password')"
                         @input="form.errors.password = null"
                     />
                 </div>
@@ -78,7 +80,7 @@ function submit() {
                         <label
                             for="remember"
                             class="ml-2 block text-sm text-gray-700"
-                            >Remember Me</label
+                            >{{ $t("Remember Me") }}</label
                         >
                     </div>
                 </div>
@@ -89,24 +91,25 @@ function submit() {
                     :class="{ 'btn-spinner': form.processing }"
                     :disabled="form.processing"
                 >
-                    <span>{{ form.processing ? "Login..." : "Login" }}</span>
+                    <span>{{ $t(form.processing ? "Login..." : "Login") }}</span>
                     <span v-if="form.processing" class="spinner"></span>
                 </button>
             </form>
 
             <div class="mt-4 flex justify-between">
                 <Link
+                    v-if="canRegister"
                     :href="route('admin.register')"
                     class="text-sm text-indigo-600 hover:underline"
                 >
-                    Don't have an account? Register
+                    {{ $t("Don't have an account? Register") }}
                 </Link>
 
                 <Link
                     :href="route('admin.forgetpassword')"
                     class="text-sm text-yellow-600 hover:underline"
                 >
-                    Forget Password
+                    {{ $t("Forget Password") }}
                 </Link>
             </div>
         </div>

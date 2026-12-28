@@ -12,17 +12,17 @@ class RolesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('roles')->insert([
+        DB::table('roles')->insertOrIgnore([
             [
-                'id'         => 1,
-                'name'       => 'admin',
+                'id' => 1,
+                'name' => 'admin',
                 'guard_name' => 'web',
                 'created_at' => '2025-11-11 04:05:17',
                 'updated_at' => '2025-11-11 04:05:58',
             ],
             [
-                'id'         => 3,
-                'name'       => 'sales',
+                'id' => 3,
+                'name' => 'sales',
                 'guard_name' => 'web',
                 'created_at' => '2025-11-11 05:46:41',
                 'updated_at' => '2025-11-11 05:46:41',

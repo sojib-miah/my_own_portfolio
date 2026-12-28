@@ -1,6 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Stack+Sans+Headline:wght@200..700&display=swap");
 @import "tailwindcss";
 
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Stack+Sans+Headline:wght@200..700&display=swap");
 @import "@fortawesome/fontawesome-free/css/all.css";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -8,8 +8,17 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+@font-face {
+    font-family: "Anek Bangla";
+    src: url("../fonts/anek-bangla.woff2") format("woff2");
+    font-weight: 100 800;
+    font-display: swap;
+    unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC;
+}
+
 @theme {
-    --font-robo: "Roboto", sans-serif;
+    --font-robo: "Roboto", "Anek Bangla", sans-serif;
+    --font-sans: "Roboto", "Anek Bangla", ui-sans-serif, system-ui, sans-serif;
 }
 
 button {
@@ -224,5 +233,23 @@ body {
     align-items: center;
     justify-content: center;
     border-radius: 0.5rem;
+}
+.dark :is(.bg-gray-100, .bg-gray-50) {
+    @apply bg-gray-800;
+}
+.dark .bg-indigo-50 {
+    @apply bg-gray-700;
+}
+.dark :is(.text-gray-500, .text-gray-600, .text-gray-800) {
+    @apply text-gray-300;
+}
+.dark :is(.text-indigo-600, .text-indigo-700, .text-blue-600) {
+    @apply text-indigo-300;
+}
+.dark .text-red-600 {
+    @apply text-red-400;
+}
+.dark input {
+    background-image: none;
 }
 /* dark style end  */

@@ -1,48 +1,21 @@
-import "./bootstrap";
 import { createApp, h } from "vue";
 import { createInertiaApp } from "@inertiajs/vue3";
+import { lang, loadTexts, t } from "./lang";
 import { ZiggyVue } from "ziggy-js";
 
-// import { InertiaProgress } from '@inertiajs/progress'
-// InertiaProgress.init({
-//   color: 'red',
-//   showSpinner: true,
-// })
+const pages = import.meta.glob(["./Pages/Admin/**/*.vue", "./Pages/Errors/*.vue"]);
+
+await loadTexts(() => import("../lang/bn.json"), () => import("../lang/admin/bn.json"));
 
 createInertiaApp({
-    resolve: (name) => {
-        const pages = import.meta.glob("./Pages/**/*.vue", { eager: true });
-        const page = pages[`./Pages/${name}.vue`];
-        return page.default;
-    },
-    title: (title) =>
-        title ? `${title} - Comits Computer` : "Comits Computer",
+    resolve: async (name) => (await pages[`./Pages/${name}.vue`]()).default,
+    title: (title) => [title, t("Portfolio admin")].filter(Boolean).join(" | "),
     setup({ el, App, props, plugin }) {
         createApp({ render: () => h(App, props) })
             .use(plugin)
+            .use(lang)
             .use(ZiggyVue, Ziggy)
             .mount(el);
     },
-    progress: {
-        color: "red",
-        includeCSS: true,
-        showSpinner: true,
-    },
-    defaults: {
-        future: {
-            useDialogForErrorModal: true,
-        },
-    },
+    progress: { color: "#4f46e5" },
 });
-
-// const can = (permission) => {
-//   return usePage().props.auth?.user?.permissions?.includes(permission);
-// };
-// <button v-if="can('edit users')">Edit</button>
-//  :overrides="{
-//             'admin': { label: 'Admin', route: '/admin' },
-//             'admin.users': { label: 'Users', route: '/admin/users' }
-//             }"
-// use AuthorizesRequests;
-// $this->authorize('role.show');
-// {{ $page.props.site.docs }}

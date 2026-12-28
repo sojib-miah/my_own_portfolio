@@ -13,94 +13,36 @@ class SiteSettingController extends Controller
 {
     use AuthorizesRequests;
 
-    public function docs()
+    public function edit()
     {
-        $this->authorize('docs.show');
+        $this->authorize('show.sitesetting');
 
-        return Inertia::render('Admin/Docs/Docs', [
-            'site' => SiteSetting::first(),
-        ]);
+        return Inertia::render('Admin/SiteSetting/SiteSetting');
     }
 
     public function update(Request $request)
     {
-        $data = $request->validate([
-            'docs' => 'nullable|string',
-        ]);
-
-        $setting = SiteSetting::first();
-
-        if (!$setting) {
-            $setting = SiteSetting::create($data);
-        } else {
-            $setting->update($data);
-        }
-
-        return redirect()->back()->with('status', 'Documentation updated successfully');
-    }
-
-    public function siteSetting()
-    {
         $this->authorize('show.sitesetting');
 
-        return Inertia::render('Admin/SiteSetting/SiteSetting', [
-            'site' => SiteSetting::first(),
-        ]);
-    }
-
-    public function siteSettingUpdate(Request $request)
-    {
         $request->validate([
-            'logo' => 'nullable|image|mimes:jpeg,png,jpg,svg|max:2048',
-            'favaicon' => 'nullable|image|mimes:jpeg,png,jpg,ico,svg|max:1024',
-            'inv_termes' => 'nullable',
-            'tax' => 'nullable',
-            'inv_prefix' => 'nullable',
-            'company_location' => 'nullable',
-            'company_contact' => 'nullable',
-            'company_email' => 'nullable',
-            'company_web' => 'nullable',
-            'company_facebook' => 'nullable',
-            'company_youtube' => 'nullable',
-            'company_linkdin' => 'nullable',
-            'site_termes' => 'nullable',
-            'site_about' => 'nullable',
+            'logo' => 'nullable|file|mimes:jpg,jpeg,png,webp|max:2048',
+            'favaicon' => 'nullable|file|mimes:jpg,jpeg,png,webp,ico|max:1024',
         ]);
 
-        $site = SiteSetting::first() ?? new SiteSetting();
+        $site = SiteSetting::firstOrNew();
 
-        if ($request->hasFile('logo')) {
-            if ($site->logo && Storage::disk('public')->exists($site->logo)) {
-                Storage::disk('public')->delete($site->logo);
+        foreach (['logo', 'favaicon'] as $name) {
+            if ($request->hasFile($name)) {
+                if ($site->$name) {
+                    Storage::disk('public')->delete($site->$name);
+                }
+
+                $site->$name = $request->file($name)->store("site/{$name}", 'public');
             }
-
-            $site->logo = $request->file('logo')->store('site/logo', 'public');
         }
-
-        if ($request->hasFile('favaicon')) {
-            if ($site->favaicon && Storage::disk('public')->exists($site->favaicon)) {
-                Storage::disk('public')->delete($site->favaicon);
-            }
-
-            $site->favaicon = $request->file('favaicon')->store('site/favaicon', 'public');
-        }
-
-        $site->inv_termes = $request->inv_termes;
-        $site->tax = $request->tax;
-        $site->inv_prefix = $request->inv_prefix;
-        $site->company_location = $request->company_location;
-        $site->company_contact = $request->company_contact;
-        $site->company_email = $request->company_email;
-        $site->company_web = $request->company_web;
-        $site->company_facebook = $request->company_facebook;
-        $site->company_youtube = $request->company_youtube;
-        $site->company_linkdin = $request->company_linkdin;
-        $site->site_termes = $request->site_termes;
-        $site->site_about = $request->site_about;
-        $site->currency = $request->currency;
 
         $site->save();
 
-        return redirect()->back()->with('status', 'Site settings updated successfully.');
+        return back()->with('status', __('Site settings updated successfully.'));
     }
 }

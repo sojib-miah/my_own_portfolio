@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Notifications\NewMessageNotification;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use Spatie\Permission\Models\Permission;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 class PermissionController extends Controller
@@ -21,7 +20,7 @@ class PermissionController extends Controller
         $query = Permission::query();
 
         if ($request->search) {
-            $query->where('name', 'like', '%' . $request->search . '%');
+            $query->where('name', 'like', '%'.$request->search.'%');
         }
 
         return Inertia::render('Admin/Permission/Index', [
@@ -34,7 +33,7 @@ class PermissionController extends Controller
     {
         $this->authorize('permission.create');
 
-        $request->validate(['name' => 'required|unique:permissions,name']);
+        $request->validate(['name' => 'required|string|max:125|unique:permissions,name']);
         $permission = Permission::create(['name' => $request->name]);
 
         $roles = Role::whereIn('name', ['admin', 'sup_admin'])->get();
@@ -42,23 +41,25 @@ class PermissionController extends Controller
             $role->givePermissionTo($permission);
         }
 
-        return redirect()->back()->with('status', 'Permission created and assigned to admin/sup_admin!');
+        return redirect()->back()->with('status', __('Permission created and assigned to admin/sup_admin!'));
     }
 
     public function update(Request $request, Permission $permission)
     {
         $this->authorize('permission.update');
 
-        $request->validate(['name' => 'required|unique:permissions,name,' . $permission->id]);
+        $request->validate(['name' => 'required|string|max:125|unique:permissions,name,'.$permission->id]);
         $permission->update(['name' => $request->name]);
-        return redirect()->back()->with('status', 'Permission updated!');
+
+        return redirect()->back()->with('status', __('Permission updated!'));
     }
 
     public function destroy(Permission $permission)
     {
         $this->authorize('permission.delete');
-        
+
         $permission->delete();
-        return redirect()->back()->with('status', 'Permission deleted!');
+
+        return redirect()->back()->with('status', __('Permission deleted!'));
     }
 }
