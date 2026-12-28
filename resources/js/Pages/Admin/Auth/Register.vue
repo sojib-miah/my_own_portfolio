@@ -18,11 +18,11 @@ function submit() {
 </script>
 
 <template>
-    <Head title="Register Page" />
+    <Head :title="$t('Register Page')" />
     <div class="min-h-screen flex items-center justify-center bg-gray-300">
         <div class="w-full max-w-md bg-white p-8 rounded shadow">
             <h2 class="text-2xl font-bold text-center text-gray-700 mb-6">
-                Create an Account
+                {{ $t("Create an Account") }}
             </h2>
             <FlashMessage
                 v-if="$page.props.flash?.status"
@@ -44,17 +44,17 @@ function submit() {
             <form @submit.prevent="submit">
                 <div class="mb-4">
                     <TextInput
-                        label="Name"
+                        :label="$t('Name')"
                         v-model="form.name"
                         :error="form.errors.name"
-                        placeholder="Full Name"
+                        :placeholder="$t('Full Name')"
                         @input="form.errors.name = null"
                     />
                 </div>
 
                 <div class="mb-4">
                     <TextInput
-                        label="Email"
+                        :label="$t('Email')"
                         type="email"
                         v-model="form.email"
                         :error="form.errors.email"
@@ -65,22 +65,22 @@ function submit() {
 
                 <div class="mb-4">
                     <TextInput
-                        label="Password"
+                        :label="$t('Password')"
                         type="password"
                         v-model="form.password"
                         :error="form.errors.password"
-                        placeholder="Choose a password"
+                        :placeholder="$t('Choose a password')"
                         @input="form.errors.password = null"
                     />
                 </div>
 
                 <div class="mb-6">
                     <TextInput
-                        label="Confirm Password"
+                        :label="$t('Confirm Password')"
                         type="password"
                         v-model="form.password_confirmation"
                         :error="form.errors.password_confirmation"
-                        placeholder="Repeat your password"
+                        :placeholder="$t('Repeat your password')"
                         @input="form.errors.password_confirmation = null"
                     />
                 </div>
@@ -98,7 +98,7 @@ function submit() {
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Accept Terms & Conditions
+                            {{ $t("Accept Terms & Conditions") }}
                         </a>
                     </div>
                     <p v-if="form.errors.termes" class="text-red-700 mt-2">
@@ -112,9 +112,7 @@ function submit() {
                     :class="{ 'btn-spinner': form.processing }"
                     :disabled="form.processing"
                 >
-                    <span>{{
-                        form.processing ? "Register..." : "Register"
-                    }}</span>
+                    <span>{{ $t(form.processing ? "Register..." : "Register") }}</span>
                     <span v-if="form.processing" class="spinner"></span>
                 </button>
             </form>
@@ -124,7 +122,7 @@ function submit() {
                     :href="route('login')"
                     class="text-sm text-indigo-600 hover:underline"
                 >
-                    Already have an account? Login
+                    {{ $t("Already have an account? Login") }}
                 </Link>
             </div>
         </div>

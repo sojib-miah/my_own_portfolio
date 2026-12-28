@@ -14,6 +14,7 @@ import { TableCell } from "@tiptap/extension-table-cell";
 import { TableHeader } from "@tiptap/extension-table-header";
 import { Heading } from "@tiptap/extension-heading";
 import { CodeBlock } from "@tiptap/extension-code-block";
+import { t } from "@/lang";
 
 const props = defineProps({
     modelValue: String,
@@ -75,7 +76,7 @@ const setColor = (e) =>
 const setHeading = (level) =>
     editor.value?.chain().focus().toggleHeading({ level }).run();
 const addLink = () => {
-    const url = prompt("Enter URL:");
+    const url = prompt(t("Enter URL:"));
     if (url) editor.value?.chain().focus().setLink({ href: url }).run();
 };
 const uploadImage = (e) => {
@@ -124,39 +125,39 @@ const toggleFullscreen = () => {
 
             <!-- Headings -->
             <select @change="setHeading(parseInt($event.target.value))">
-                <option value="">Paragraph</option>
+                <option value="">{{ $t("Paragraph") }}</option>
                 <option value="1">H1</option>
                 <option value="2">H2</option>
                 <option value="3">H3</option>
             </select>
 
             <!-- Color -->
-            <input type="color" @input="setColor($event)" title="Text Color" />
+            <input type="color" @input="setColor($event)" :title="$t('Text Color')" />
 
             <!-- Alignment -->
-            <button type="button" @click="cmdAlign('left')">Left</button>
-            <button type="button" @click="cmdAlign('center')">Center</button>
-            <button type="button" @click="cmdAlign('right')">Right</button>
-            <button type="button" @click="cmdAlign('justify')">Justify</button>
+            <button type="button" @click="cmdAlign('left')">{{ $t("Left") }}</button>
+            <button type="button" @click="cmdAlign('center')">{{ $t("Center") }}</button>
+            <button type="button" @click="cmdAlign('right')">{{ $t("Right") }}</button>
+            <button type="button" @click="cmdAlign('justify')">{{ $t("Justify") }}</button>
 
             <!-- Lists -->
             <button type="button" @click="cmd('toggleBulletList')">
-                • List
+                {{ $t("• List") }}
             </button>
             <button type="button" @click="cmd('toggleOrderedList')">
-                1. List
+                {{ $t("1. List") }}
             </button>
 
             <!-- Insert -->
-            <button type="button" @click="addTable">Table</button>
-            <input type="file" @change="uploadImage" title="Insert Image" />
-            <button type="button" @click="addLink">Link</button>
-            <button type="button" @click="cmd('toggleCodeBlock')">Code</button>
+            <button type="button" @click="addTable">{{ $t("Table") }}</button>
+            <input type="file" @change="uploadImage" :title="$t('Insert Image')" />
+            <button type="button" @click="addLink">{{ $t("Link") }}</button>
+            <button type="button" @click="cmd('toggleCodeBlock')">{{ $t("Code") }}</button>
             <button type="button" @click="cmd('setHorizontalRule')">HR</button>
 
             <!-- Undo/Redo -->
-            <button type="button" @click="cmd('undo')">Undo</button>
-            <button type="button" @click="cmd('redo')">Redo</button>
+            <button type="button" @click="cmd('undo')">{{ $t("Undo") }}</button>
+            <button type="button" @click="cmd('redo')">{{ $t("Redo") }}</button>
 
             <!-- Fullscreen -->
             <button
@@ -164,7 +165,7 @@ const toggleFullscreen = () => {
                 :class="{ 'active-btn': isFullscreen }"
                 @click="toggleFullscreen"
             >
-                Fullscreen
+                {{ $t("Fullscreen") }}
             </button>
         </div>
 
@@ -315,13 +316,4 @@ const toggleFullscreen = () => {
     height: auto;
     margin: 1rem 0;
 }
-/*
-import RichTextEditor from "@/Shared/RichTextEditor.vue";
-<RichTextEditor
-    v-model="form.docs"
-    label="Documentation"
-    placeholder="Write your documentation..."
-    :error="form.errors.docs"
-/>
-*/
 </style>

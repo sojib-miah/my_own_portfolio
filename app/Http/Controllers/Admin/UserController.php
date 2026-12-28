@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Models\Menu;
+use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
-use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
@@ -23,8 +23,8 @@ class UserController extends Controller
 
         if ($request->search) {
             $query->where(function ($q) use ($request) {
-                $q->where('name', 'like', '%' . $request->search . '%')
-                    ->orWhere('email', 'like', '%' . $request->search . '%');
+                $q->where('name', 'like', '%'.$request->search.'%')
+                    ->orWhere('email', 'like', '%'.$request->search.'%');
             });
         }
 
@@ -61,12 +61,19 @@ class UserController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . ($user?->id ?? 'null'),
-            'password' => $user ? 'nullable|min:6' : 'required|min:6',
-            'roles' => 'array',
-            'permissions' => 'array',
-            'menus' => 'array',
+            'email' => 'required|email|unique:users,email,'.($request->id ?? 'null'),
+            'password' => $request->id ? 'nullable|min:6' : 'required|min:6',
+            'roles' => 'nullable|array',
+            'roles.*' => 'string|exists:roles,name',
+            'permissions' => 'nullable|array',
+            'permissions.*' => 'string|exists:permissions,name',
+            'menus' => 'nullable|array',
+            'menus.*' => 'integer|exists:menus,id',
         ]);
+
+        foreach (['roles', 'permissions', 'menus'] as $list) {
+            $validated[$list] ??= [];
+        }
 
         if ($request->id) {
             $user = User::findOrFail($request->id);
@@ -74,7 +81,7 @@ class UserController extends Controller
                 'name' => $validated['name'],
                 'email' => $validated['email'],
             ]);
-            if ($validated['password']) {
+            if ($validated['password'] ?? null) {
                 $user->update(['password' => bcrypt($validated['password'])]);
             }
         } else {
@@ -87,7 +94,7 @@ class UserController extends Controller
 
         $user->syncRoles($validated['roles']);
 
-        if (collect($validated['roles'])->contains(fn($r) => in_array($r, ['admin', 'sup_admin']))) {
+        if (collect($validated['roles'])->contains(fn ($r) => in_array($r, ['admin', 'sup_admin']))) {
             $user->syncPermissions(Permission::pluck('name')->toArray());
             $user->menus()->sync(Menu::pluck('id')->toArray());
         } else {
@@ -95,14 +102,19 @@ class UserController extends Controller
             $user->menus()->sync($validated['menus']);
         }
 
-        return redirect()->route('admin.users.index')->with('status', 'User saved successfully.');
+        return redirect()->route('admin.users.index')->with('status', __('User saved successfully.'));
     }
-
 
     public function destroy(User $user)
     {
         $this->authorize('user.delete');
+
+        if ($user->is(auth()->user())) {
+            return back()->with('status', __('You cannot delete your own account.'));
+        }
+
         $user->delete();
-        return redirect()->route('admin.users.index')->with('status', 'User deleted successfully.');
+
+        return redirect()->route('admin.users.index')->with('status', __('User deleted successfully.'));
     }
 }

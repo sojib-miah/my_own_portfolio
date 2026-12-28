@@ -35,14 +35,14 @@ const auth = props.auth || page.props.auth || {};
                 <Link
                     class="block px-6 py-2 hover:bg-indigo-500 hover:text-white"
                     :href="route('admin.profile')"
-                    >My Profile</Link
+                    >{{ $t("My Profile") }}</Link
                 >
                 <Link
                     class="block px-6 py-2 hover:bg-indigo-500 hover:text-white text-left w-full"
                     method="post"
                     as="button"
                     :href="route('admin.logout')"
-                    >Logout</Link
+                    >{{ $t("Logout") }}</Link
                 >
             </div>
         </template>

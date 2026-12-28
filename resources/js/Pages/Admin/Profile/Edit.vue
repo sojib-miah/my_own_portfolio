@@ -29,7 +29,7 @@ function submit() {
 
 <template>
     <Layout>
-        <Head title="Edit Profile" />
+        <Head :title="$t('Edit Profile')" />
         <FlashMessage
             v-if="$page.props.flash?.status"
             :message="$page.props.flash.status"
@@ -38,56 +38,56 @@ function submit() {
         <div
             class="max-w-xl mx-auto bg-white p-6 rounded shadow border border-gray-300"
         >
-            <h2 class="text-xl font-bold mb-4">My Profile</h2>
+            <h2 class="text-xl font-bold mb-4">{{ $t("My Profile") }}</h2>
 
             <form @submit.prevent="submit" class="space-y-4">
                 <div class="mb-4">
                     <TextInput
                         id="name"
-                        label="Name"
+                        :label="$t('Name')"
                         v-model="form.name"
                         :error="form.errors.name"
-                        placeholder="Name..."
+                        :placeholder="$t('Name...')"
                     />
                 </div>
 
                 <div class="mb-4">
                     <TextInput
                         id="old_password"
-                        label="Old Password"
+                        :label="$t('Old Password')"
                         type="password"
                         v-model="form.old_password"
                         :error="form.errors.old_password"
-                        placeholder="Old Password..."
+                        :placeholder="$t('Old Password...')"
                     />
                 </div>
 
                 <div class="mb-4">
                     <TextInput
                         id="new_password"
-                        label="New Password"
+                        :label="$t('New Password')"
                         type="password"
                         v-model="form.new_password"
                         :error="form.errors.new_password"
-                        placeholder="New Password..."
+                        :placeholder="$t('New Password...')"
                     />
                 </div>
 
                 <div class="mb-4">
                     <TextInput
                         id="new_password_confirmation"
-                        label="Confirm Password"
+                        :label="$t('Confirm Password')"
                         type="password"
                         v-model="form.new_password_confirmation"
                         :error="form.errors.new_password_confirmation"
-                        placeholder="Confirm Password..."
+                        :placeholder="$t('Confirm Password...')"
                     />
                 </div>
 
                 <div>
                     <FileInput
                         v-model="form.image"
-                        label="Profile Picture"
+                        :label="$t('Profile Picture')"
                         accept="image/*"
                         :multiple="false"
                         :error="form.errors.image"
@@ -106,11 +106,9 @@ function submit() {
                         :class="{ 'btn-spinner': form.processing }"
                         :disabled="form.processing"
                     >
-                        <span>{{
-                            form.processing
+                        <span>{{ $t(form.processing
                                 ? "Update Profile..."
-                                : "Update Profile"
-                        }}</span>
+                                : "Update Profile") }}</span>
                         <span v-if="form.processing" class="spinner"></span>
                     </button>
                 </div>

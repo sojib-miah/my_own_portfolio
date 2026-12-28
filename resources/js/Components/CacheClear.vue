@@ -1,5 +1,6 @@
 <script setup>
 import { useForm } from "@inertiajs/vue3";
+import { route } from "ziggy-js";
 
 const form = useForm({});
 
@@ -16,8 +17,8 @@ function clearCache() {
             :disabled="form.processing"
             @click="clearCache"
         >
-            <span v-if="form.processing">Clearing...</span>
-            <span v-else>Cache Clear</span>
+            <span v-if="form.processing">{{ $t("Clearing...") }}</span>
+            <span v-else>{{ $t("Cache Clear") }}</span>
         </button>
     </div>
 </template>

@@ -7,6 +7,7 @@ import Layout from "@/Shared/Layout.vue";
 import SearchFilter from "@/Shared/SearchFilter.vue";
 import Pagination from "@/Shared/Pagination.vue";
 import Breadcrumb from "@/Shared/Breadcrumb.vue";
+import { t } from "@/lang";
 
 const props = defineProps({ roles: Object, permissions: Array });
 const editing = ref(null);
@@ -38,7 +39,7 @@ function edit(role) {
 }
 
 function remove(role) {
-    if (confirm("Delete this role?")) {
+    if (confirm(t("Delete this role?"))) {
         form.delete(`/admin/roles/${role.id}`);
     }
 }
@@ -89,7 +90,7 @@ function highlight(text) {
 // search type 
 const animatedPlaceholder = ref("");
 
-const placeholderText = "Search Roles...";
+const placeholderText = t("Search Roles...");
 let intervalId;
 
 onMounted(() => {
@@ -120,7 +121,7 @@ onUnmounted(() => {
 
 <template>
     <div>
-        <Head title="Role Page" />
+        <Head :title="$t('Role Page')" />
         <FlashMessage
             v-if="$page.props.flash?.status"
             :message="$page.props.flash.status"
@@ -135,7 +136,7 @@ onUnmounted(() => {
                 >
                     <div class="flex justify-between">
                         <h2 class="text-lg font-semibold mb-4 w-1/3">
-                           <i class="fa-solid fa-list"></i> All Roles
+                           <i class="fa-solid fa-list"></i> {{ $t("All Roles") }}
                         </h2>
                         <div class="w-2/3">
                             <SearchFilter
@@ -150,7 +151,7 @@ onUnmounted(() => {
                                         @change="fetchRoles"
                                         class="border border-gray-300 rounded px-4 py-2 shadow-md focus:outline-0 focus:border-gray-300"
                                     >
-                                        <option value="">All Roles</option>
+                                        <option value="">{{ $t("All Roles") }}</option>
                                         <option
                                             v-for="role in roleOptions"
                                             :key="role"
@@ -167,9 +168,9 @@ onUnmounted(() => {
                         <thead class="bg-gray-100">
                             <tr>
                                 <th class="px-4 py-2 text-left">#</th>
-                                <th class="px-4 py-2 text-left">Role</th>
-                                <th class="px-4 py-2 text-left">Permissions</th>
-                                <th class="px-4 py-2 text-left">Actions</th>
+                                <th class="px-4 py-2 text-left">{{ $t("Role") }}</th>
+                                <th class="px-4 py-2 text-left">{{ $t("Permissions") }}</th>
+                                <th class="px-4 py-2 text-left">{{ $t("Actions") }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -178,7 +179,7 @@ onUnmounted(() => {
                                 :key="role.id"
                                 class="border-t"
                             >
-                                <td class="px-4 py-2">{{ i + 1 }}</td>
+                                <td class="px-4 py-2">{{ $n(i + 1) }}</td>
                                 <td
                                     class="px-4 py-2"
                                     v-html="highlight(role.name)"
@@ -218,21 +219,21 @@ onUnmounted(() => {
                 >
                     <h2 class="text-lg font-semibold mb-4">
                         <i :class="editing ? 'fa fa-pencil' : 'fa fa-plus'"></i>
-                        {{ editing ? 'Edit' : 'Create' }} Role
+                        {{ $t(editing ? "Edit role" : "Create role") }}
                     </h2>
                     <form @submit.prevent="submit" class="space-y-4">
                         <TextInput
                             id="name"
-                            label="Role Name"
+                            :label="$t('Role Name')"
                             v-model="form.name"
                             :error="form.errors.name"
-                            placeholder="Enter Role Name"
+                            :placeholder="$t('Enter Role Name')"
                             @input="form.errors.name = null"
                         />
 
                         <div>
                             <label class="block font-medium mb-2"
-                                >Assign Permissions</label
+                                >{{ $t("Assign Permissions") }}</label
                             >
                             <div class="grid grid-cols-2 gap-2">
                                 <label
@@ -257,13 +258,11 @@ onUnmounted(() => {
                             :disabled="form.processing"
                         >
                             <span>
-                                {{
-                                    form.processing
+                                {{ $t(form.processing
                                         ? "Processing..."
                                         : editing
                                         ? "Update"
-                                        : "Create"
-                                }}
+                                        : "Create") }}
                             </span>
                             <span v-if="form.processing" class="spinner"></span>
                         </button>

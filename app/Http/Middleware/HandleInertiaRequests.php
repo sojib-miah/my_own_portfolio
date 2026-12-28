@@ -3,129 +3,92 @@
 namespace App\Http\Middleware;
 
 use App\Models\SiteSetting;
+use App\Models\User;
+use App\Support\Portfolio;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Inertia\Middleware;
 use Laravolt\Avatar\Facade as Avatar;
 
 class HandleInertiaRequests extends Middleware
 {
-    /**
-     * The root template that's loaded on the first page visit.
-     *
-     * @see https://inertiajs.com/server-side-setup#root-template
-     *
-     * @var string
-     */
-    protected $rootView = 'app';
+    public const SITE_ROUTES = ['home', 'projects', 'about', 'work', 'blog', 'post'];
 
-    /**
-     * Determines the current asset version.
-     *
-     * @see https://inertiajs.com/asset-versioning
-     */
-    public function version(Request $request): ?string
+    /** The public site and the admin panel are separate bundles with separate root views. */
+    public function rootView(Request $request): string
     {
-        return parent::version($request);
+        return $request->routeIs(self::SITE_ROUTES) ? 'site' : 'app';
     }
 
-    /**
-     * Define the props that are shared by default.
-     *
-     * @see https://inertiajs.com/shared-data
-     *
-     * @return array<string, mixed>
-     */
     public function share(Request $request): array
     {
-        $user = Auth::user();
-
-        return array_merge(parent::share($request), [
-
-            // ----------------------------
-            // AUTH USER DATA
-            // ----------------------------
-            'auth' => fn() => [
-                'user' => $user ? [
-                    'id'     => $user->id,
-                    'name'   => $user->name,
-                    'image'  => $user->image,
-                    'roles'  => $user->roles->pluck('name'),
-                    'unread' => $user->unreadNotifications()->count(),
-                ] : null,
-                'avatar' => $request->user()
-                    ? Avatar::create($request->user()->name)->toBase64()
-                    : null,
-            ],
-
-            // ----------------------------
-            // FLASH MESSAGES
-            // ----------------------------
+        $shared = [
+            ...parent::share($request),
             'flash' => [
-                'status'  => fn() => $request->session()->get('status'),
-                'error'   => fn() => $request->session()->get('error'),
-                'warning' => fn() => $request->session()->get('warning'),
+                'status' => fn () => $request->session()->get('status'),
+                'error' => fn () => $request->session()->get('error'),
+                'warning' => fn () => $request->session()->get('warning'),
             ],
+        ];
 
-            // ----------------------------
-            // SITE SETTINGS
-            // ----------------------------
-            'site' => SiteSetting::first(),
+        if ($request->routeIs(self::SITE_ROUTES)) {
+            return [...$shared, 'profile' => fn () => Portfolio::profile(), 'hasPosts' => fn () => (bool) Portfolio::all()['posts']];
+        }
 
-            // ----------------------------
-            // MENU BUILDER
-            // ----------------------------
-            'menus' => function () use ($user) {
+        return [
+            ...$shared,
+            'auth' => fn () => $this->auth($request->user()),
+            'csrf' => fn () => csrf_token(),
+            'site' => fn () => SiteSetting::cached(),
+            'menus' => fn () => $this->menus($request->user()),
+        ];
+    }
 
-                if (!$user) return [];
+    private function auth(?User $user): array
+    {
+        return [
+            'user' => $user ? [
+                'id' => $user->id,
+                'name' => $user->name,
+                'image' => $user->image,
+                'roles' => $user->roles->pluck('name'),
+                'unread' => $user->unreadNotifications()->count(),
+            ] : null,
+            'avatar' => $user && ! $user->image ? Avatar::create($user->name)->toBase64() : null,
+        ];
+    }
 
-                $menus = $user->menus()->where('status', 1)->orderBy('order_by')->get();
-                $grouped = $menus->groupBy('parent_id');
+    private function menus(?User $user): array
+    {
+        if (! $user) {
+            return [];
+        }
 
-                $buildTree = function ($parentId = null) use (&$buildTree, $grouped, $user) {
-                    return ($grouped[$parentId] ?? collect())->map(function ($menu) use ($buildTree, $user) {
+        $grouped = $user->menus()->where('status', 1)->orderBy('order_by')->get()->groupBy('parent_id');
 
-                        $permissions = is_array($menu->permission_class)
-                            ? $menu->permission_class
-                            : json_decode($menu->permission_class ?? '[]', true);
+        $build = function ($parentId = null) use (&$build, $grouped, $user) {
+            return ($grouped[$parentId ?? ''] ?? collect())->map(function ($menu) use ($build, $user) {
+                $permissions = is_array($menu->permission_class)
+                    ? $menu->permission_class
+                    : json_decode($menu->permission_class ?? '[]', true);
+                $permissions = array_filter(array_map('trim', $permissions ?? []));
 
-                        $permissions = array_filter(array_map('trim', $permissions));
-
-                        if (!empty($permissions) && !$user->hasAnyPermission($permissions)) {
-                            return null;
-                        }
-
-                        return [
-                            'id'       => $menu->id,
-                            'title'    => $menu->title,
-                            'route'    => $menu->route,
-                            'icon'     => $menu->icon,
-                            'top'      => $menu->top,
-                            'left'     => $menu->left,
-                            'footer'   => $menu->footer,
-                            'children' => $buildTree($menu->id),
-                        ];
-                    })
-                        ->filter()
-                        ->values();
-                };
-
-                $tree = $buildTree();
+                if ($permissions && ! $user->hasAnyPermission($permissions)) {
+                    return null;
+                }
 
                 return [
-                    'top'    => $tree->filter(fn($m) => $m['top']),
-                    'left'   => $tree->filter(fn($m) => $m['left']),
-                    'footer' => $tree->filter(fn($m) => $m['footer']),
+                    ...$menu->only('id', 'title', 'route', 'icon', 'top', 'left', 'footer'),
+                    'children' => $build($menu->id),
                 ];
-            },
+            })->filter()->values();
+        };
 
-            // language 
-            'locale' => app()->getLocale(),
-            'translations' => function () {
-                return [
-                    'messages' => __('messages'),
-                ];
-            },
-        ]);
+        $tree = $build();
+
+        return [
+            'top' => $tree->filter(fn ($m) => $m['top'])->values(),
+            'left' => $tree->filter(fn ($m) => $m['left'])->values(),
+            'footer' => $tree->filter(fn ($m) => $m['footer'])->values(),
+        ];
     }
 }

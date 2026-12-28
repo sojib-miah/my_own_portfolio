@@ -5,21 +5,16 @@ use App\Http\Controllers\Admin\Auth\ForgotPasswordController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Auth\RegisterController;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
-use App\Http\Controllers\Admin\BillingController;
 use App\Http\Controllers\Admin\CacheController;
-use App\Http\Controllers\Admin\EmailController;
 use App\Http\Controllers\Admin\LanguageController;
 use App\Http\Controllers\Admin\MenuController;
-use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PermissionController;
-use App\Http\Controllers\Admin\RoleController;
-use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SiteSettingController;
-use Illuminate\Support\Facades\Broadcast;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
-
-Broadcast::routes(['middleware' => ['web', 'auth']]);
 
 Route::get('/admin', function () {
     return redirect()->route('admin.dashboard');
@@ -32,12 +27,12 @@ Route::prefix('admin')->group(function () {
 
     // Login
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [LoginController::class, 'Adminlogin']);
+    Route::post('/login', [LoginController::class, 'Adminlogin'])->middleware('throttle:10,1');
 
-    // logout 
+    // logout
     Route::post('/logout', [LoginController::class, 'logout'])->name('admin.logout');
 
-    // forget password 
+    // forget password
     Route::get('/forgetpassword', [ForgotPasswordController::class, 'create'])->name('admin.forgetpassword');
     Route::post('/forgetpassword', [ForgotPasswordController::class, 'store'])->middleware('throttle:3,60');
 
@@ -48,10 +43,10 @@ Route::prefix('admin')->group(function () {
 // middle ware route
 Route::middleware(['auth', 'role:admin,sales,sup_admin,sub_admin'])->group(function () {
     Route::prefix('admin')->group(function () {
-        // dashboard 
+        // dashboard
         Route::get('/dashboard', [AdminController::class, 'adminDashboard'])->name('admin.dashboard');
 
-        // role and permission 
+        // role and permission
         Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
         Route::post('/roles', [RoleController::class, 'store'])->name('roles.store');
         Route::put('/roles/{role}', [RoleController::class, 'update'])->name('roles.update');
@@ -62,84 +57,44 @@ Route::middleware(['auth', 'role:admin,sales,sup_admin,sub_admin'])->group(funct
         Route::put('/permissions/{permission}', [PermissionController::class, 'update'])->name('permissions.update');
         Route::delete('/permissions/{permission}', [PermissionController::class, 'destroy'])->name('permissions.destroy');
 
-        // menu 
+        // menu
         Route::get('/menus', [MenuController::class, 'index'])->name('menu.index');
         Route::post('/menus', [MenuController::class, 'store'])->name('menus.store');
         Route::put('/menus/{menu}', [MenuController::class, 'update'])->name('menus.update');
         Route::delete('/menus/{menu}', [MenuController::class, 'destroy'])->name('menus.destroy');
 
-        // users 
+        // users
         Route::get('/users', [UserController::class, 'index'])->name('admin.users.index');
         Route::match(['post', 'put'], 'users/{user?}', [UserController::class, 'store'])->name('admin.users.store');
         Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('admin.users.destroy');
 
-        // profile 
+        // profile
         Route::get('/profile', [ProfileController::class, 'edit'])->name('admin.profile');
         Route::post('/profile', [ProfileController::class, 'update'])->name('admin.profile.update');
 
-        // only docs 
-        Route::get('/docs', [SiteSettingController::class, 'docs'])->name('admin.docs');
-        Route::post('/docs/update', [SiteSettingController::class, 'update'])->name('admin.docs.update');
-
         // Site Setting
-        Route::get('/sitesettings', [SiteSettingController::class, 'siteSetting'])->name('admin.sitesetting');
-        Route::post('/sitesetting/update', [SiteSettingController::class, 'siteSettingUpdate'])->name('admin.sitesetting.update');
+        Route::get('/sitesettings', [SiteSettingController::class, 'edit'])->name('admin.sitesetting');
+        Route::post('/sitesetting/update', [SiteSettingController::class, 'update'])->name('admin.sitesetting.update');
 
-        // billing 
-        Route::get('/billing', [BillingController::class, 'billing'])->name('admin.billing');
-        Route::get('/create-invoice', [BillingController::class, 'createInvoice'])->name('admin.createInvoice');
-        Route::post('/store-invoice', [BillingController::class, 'storeInvoice'])->name('admin.invoice.store');
-        Route::get('/edit-invoice/{invoice}', [BillingController::class, 'editInvoice'])->name('admin.invoice.edit');
-        Route::put('/update-invoice/{invoice}', [BillingController::class, 'updateInvoice'])->name('admin.invoice.update');
-        Route::delete('/invoice/{invoice}', [BillingController::class, 'deleteInvoice'])->name('admin.invoice.delete');
-        Route::get('/invoice/{invoice}/view', [BillingController::class, 'viewInvoice'])->name('admin.invoice.view');
-        Route::put('/invoice/update/status/{invoice}', [BillingController::class, 'invoiceUpdateStatus'])->name('invoice.update.status');
-        Route::post('/invoice/payment/store', [BillingController::class, 'storePayment'])->name('admin.invoice.payment.store');
-        Route::post('/send-invoice-email/{id}', [EmailController::class, 'sendInvoiceEmail']);
-        Route::get('/billing/item', [BillingController::class, 'billingItem'])->name('admin.billing.item');
+        Route::get('/notifications', [AdminController::class, 'notifications'])->name('notifications.index');
+        Route::post('/clear-cache', [CacheController::class, 'clear'])->name('clear-cache');
 
-        // contact 
-        Route::delete('/admin/contact/{contact}', [AdminController::class, 'destroyContact'])->name('admin.contact.destroy');
+        // portfolio content
+        Route::middleware('can:portfolio.manage')->prefix('portfolio')->name('portfolio.')->group(function () {
+            Route::redirect('/', '/admin/portfolio/profile');
+            Route::post('/github', [PortfolioController::class, 'github'])->middleware('throttle:6,1')->name('github');
+            Route::get('/profile', [PortfolioController::class, 'profile'])->name('profile');
+            Route::post('/profile', [PortfolioController::class, 'updateProfile'])->name('profile.update');
+            Route::get('/{resource}', [PortfolioController::class, 'index'])->name('index');
+            Route::post('/{resource}/{id?}', [PortfolioController::class, 'save'])->whereNumber('id')->name('save');
+            Route::delete('/{resource}/{id}', [PortfolioController::class, 'destroy'])->whereNumber('id')->name('destroy');
+        });
+
+        // contact
+        Route::put('/contact/{contact}', [AdminController::class, 'readContact'])->name('admin.contact.read');
+        Route::delete('/contact/{contact}', [AdminController::class, 'destroyContact'])->name('admin.contact.destroy');
     });
 });
 
-// notifications 
-Route::get('/admin/notifications', [AdminController::class, 'notifications'])->name('notifications.index');
-
-// public billing 
-Route::get('/invoice/{invoice}/download', [BillingController::class, 'downloadInvoicePdf'])->name('admin.invoice.download');
-Route::get('/invoice/{invoice}/download2', [BillingController::class, 'downloadInvoicePdf2'])->name('admin.invoice.download2');
-Route::get('/invoice/{invoice}/{token}', [BillingController::class, 'publicInvoice'])->name('public.invoice');
-Route::get('/invoice/print/{invoice}/{token}', [BillingController::class, 'publicInvoicePrint'])->name('public.invoice.print');
-
-// Route::get('/test-email', [BillingController::class, 'sendTestEmail']);
-// Route::get('/test-notify', function () {
-//     auth()->user()->notify(new \App\Notifications\NewMessageNotification());
-//     return 'Notification sent';
-// })->middleware('auth');
-
-// grapes js editor route 
-Route::middleware(['auth', 'role:admin,sales,sup_admin,sub_admin'])->prefix('admin')->group(function () {
-    Route::get('/grapesjs', [PageController::class, 'grapesjs'])->name('pages.grapesjs');
-    Route::get('/editor', [PageController::class, 'home'])->name('pages.editor');
-    Route::get('/pages/{id}/edit', [PageController::class, 'edit'])->name('pages.edit');
-    Route::post('/pages', [PageController::class, 'store'])->name('pages.store');
-    Route::put('/pages/{id}', [PageController::class, 'update'])->name('pages.update');
-
-    Route::post('/pages/{id}/grapes-store', [PageController::class, 'grapesStore'])->name('pages.grapes-store');
-    Route::get('/pages/{id}/grapes-load', [PageController::class, 'grapesLoad'])
-        ->name('pages.grapes-load');
-
-    Route::post('/upload-image', [PageController::class, 'uploadImage'])->name('pages.uploadImage');
-    Route::delete('/destroy/{id}', [PageController::class, 'destroy'])->name('pages.destroy');
-});
-
-// External route link
-// grapes js editor
-Route::get('/{slug}', [PageController::class, 'show'])->name('pages.show');
-
 // multi language route
 Route::get('/lang/{locale}', [LanguageController::class, 'switch'])->name('lang.switch');
-
-// cache clear 
-Route::post('/clear-cache', [CacheController::class, 'clear'])->name('clear-cache');

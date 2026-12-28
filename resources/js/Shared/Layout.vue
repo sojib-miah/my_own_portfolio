@@ -9,6 +9,7 @@ import Notification from "../Components/Notification.vue";
 import AccessibilityPanel from "../Components/AccessibilityPanel.vue";
 import FontSizeBar from "../Components/FontSizeBar.vue";
 import DarkModeToggle from "../Components/DarkModeToggle.vue";
+import { t } from "@/lang";
 
 const page = usePage();
 const props = defineProps({
@@ -16,7 +17,6 @@ const props = defineProps({
     auth: Object,
 });
 
-const auth = props.auth || page.props.auth || {};
 const menus = props.menus || page.props.menus || {};
 const currentYear = new Date().getFullYear();
 const collapsed = ref(false);
@@ -30,7 +30,7 @@ function filterRecursive(menusArray, term) {
                 ? filterRecursive(menu.children, term)
                 : [];
 
-            const matches = menu.title
+            const matches = `${menu.title} ${t(menu.title)}`
                 .toLowerCase()
                 .includes(term.toLowerCase());
 
@@ -49,7 +49,7 @@ const filteredMenus = computed(() => {
     return filterRecursive(menus.left, searchTerm.value);
 });
 
-const placeholderText = "Search Menu...";
+const placeholderText = t("Search Menu...");
 let intervalId;
 onMounted(() => {
     let i = 0;
@@ -89,13 +89,16 @@ function newTab(e) {
         <header
             class="bg-white border-b px-6 py-6 flex justify-between items-center"
         >
-            <h1 class="leading-0 font-robo text-2xl font-bold text-black">
-                <Link :href="route('admin.dashboard')"
-                    ><img
-                        :src="`/storage/${$page.props.site?.logo}`"
+            <h1 class="leading-none font-robo text-2xl font-bold text-black">
+                <Link :href="route('admin.dashboard')">
+                    <img
+                        v-if="$page.props.site?.logo"
+                        :src="`/storage/${$page.props.site.logo}`"
                         class="h-12"
-                        alt="ComitsBD Admin"
-                /></Link>
+                        :alt="$t('Dashboard')"
+                    />
+                    <template v-else>{{ $t("Portfolio admin") }}</template>
+                </Link>
             </h1>
 
             <RecursiveMenu
@@ -172,7 +175,7 @@ function newTab(e) {
                 direction="horizontal"
             />
             <p>
-                All Rights Reserved
+                {{ $t("All Rights Reserved") }}
                 <button
                     type="button"
                     @click="newTab"
@@ -180,7 +183,7 @@ function newTab(e) {
                 >
                     ComitsBD
                 </button>
-                | {{ currentYear }}
+                | {{ $n(currentYear) }}
             </p>
         </footer>
         <AccessibilityPanel />

@@ -8,6 +8,7 @@ import SearchFilter from "@/Shared/SearchFilter.vue";
 import { route } from "ziggy-js";
 import Pagination from "@/Shared/Pagination.vue";
 import Breadcrumb from "@/Shared/Breadcrumb.vue";
+import { t } from "@/lang";
 
 const props = defineProps({
     users: Object,
@@ -59,7 +60,7 @@ function submit() {
 }
 
 function deleteUser(user) {
-    if (confirm("Are you sure you want to delete this user?")) {
+    if (confirm(t("Are you sure you want to delete this user?"))) {
         useForm({}).delete(route("admin.users.destroy", user.id), {
             preserveScroll: true,
         });
@@ -92,7 +93,7 @@ function highlight(text) {
 // type start
 const animatedPlaceholder = ref("");
 
-const placeholderText = "Search Users...";
+const placeholderText = t("Search Users...");
 let intervalId;
 
 onMounted(() => {
@@ -123,7 +124,7 @@ onUnmounted(() => {
 
 <template>
     <div>
-        <Head title="Create User Page" />
+        <Head :title="$t('Create User Page')" />
         <FlashMessage
             v-if="$page.props.flash?.status"
             :message="$page.props.flash.status"
@@ -136,7 +137,7 @@ onUnmounted(() => {
                     class="bg-white shadow rounded p-6 w-2/3 h-fit border border-gray-300"
                 >
                     <div class="flex justify-between items-center mb-4">
-                        <h2 class="text-lg font-bold w-1/3"><i class="fa-solid fa-list"></i> All Users</h2>
+                        <h2 class="text-lg font-bold w-1/3"><i class="fa-solid fa-list"></i> {{ $t("All Users") }}</h2>
                         <div class="w-2/3">
                             <SearchFilter
                                 v-model="search"
@@ -150,12 +151,12 @@ onUnmounted(() => {
                         <thead class="bg-gray-100">
                             <tr>
                                 <th class="px-4 py-2 text-left">#</th>
-                                <th class="px-4 py-2 text-left">Name</th>
-                                <th class="px-4 py-2 text-left">Email</th>
-                                <th class="px-4 py-2 text-left">Roles</th>
-                                <th class="px-4 py-2 text-left">Permissions</th>
-                                <th class="px-4 py-2 text-left">Menus</th>
-                                <th class="px-4 py-2 text-left">Actions</th>
+                                <th class="px-4 py-2 text-left">{{ $t("Name") }}</th>
+                                <th class="px-4 py-2 text-left">{{ $t("Email") }}</th>
+                                <th class="px-4 py-2 text-left">{{ $t("Roles") }}</th>
+                                <th class="px-4 py-2 text-left">{{ $t("Permissions") }}</th>
+                                <th class="px-4 py-2 text-left">{{ $t("Menus") }}</th>
+                                <th class="px-4 py-2 text-left">{{ $t("Actions") }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -164,7 +165,7 @@ onUnmounted(() => {
                                 :key="user.id"
                                 class="border-t"
                             >
-                                <td class="px-4 py-2">{{ i + 1 }}</td>
+                                <td class="px-4 py-2">{{ $n(i + 1) }}</td>
                                 <td
                                     class="px-4 py-2"
                                     v-html="highlight(user.name)"
@@ -204,7 +205,7 @@ onUnmounted(() => {
                                             :key="menu.id || menu.title"
                                             class="badge-success px-2 py-1 rounded text-sm"
                                         >
-                                            {{ menu.title }}
+                                            {{ $t(menu.title) }}
                                         </span>
                                     </div>
                                 </td>
@@ -234,16 +235,16 @@ onUnmounted(() => {
                 >
                     <h2 class="text-lg font-bold mb-4">
                     <i :class="selectedUser ? 'fa fa-pencil' : 'fa fa-plus'"></i>
-                        {{ selectedUser ? 'Edit' : 'Create' }} User
+                        {{ $t(selectedUser ? "Edit user" : "Create user") }}
                     </h2>
                     <form @submit.prevent="submit" class="space-y-4">
                         <div class="mb-4">
                             <TextInput
                                 id="name"
-                                label="Name"
+                                :label="$t('Name')"
                                 v-model="form.name"
                                 :error="form.errors.name"
-                                placeholder="Name..."
+                                :placeholder="$t('Name...')"
                                 @input="form.errors.name = null"
                             />
                         </div>
@@ -251,11 +252,11 @@ onUnmounted(() => {
                         <div class="mb-4">
                             <TextInput
                                 id="email"
-                                label="Email"
+                                :label="$t('Email')"
                                 type="email"
                                 v-model="form.email"
                                 :error="form.errors.email"
-                                placeholder="Email..."
+                                :placeholder="$t('Email...')"
                                 @input="form.errors.email = null"
                             />
                         </div>
@@ -263,17 +264,17 @@ onUnmounted(() => {
                         <div class="mb-4">
                             <TextInput
                                 id="password"
-                                label="Password"
+                                :label="$t('Password')"
                                 type="password"
                                 v-model="form.password"
                                 :error="form.errors.password"
-                                placeholder="Password..."
+                                :placeholder="$t('Password...')"
                                 @input="form.errors.password = null"
                             />
                         </div>
 
                         <div>
-                            <label class="form-label">Roles</label>
+                            <label class="form-label">{{ $t("Roles") }}</label>
                             <div class="flex items-center gap-8">
                                 <label
                                     v-for="role in roles"
@@ -294,7 +295,7 @@ onUnmounted(() => {
 
                         <div>
                             <label class="form-label"
-                                >All Menus And Permissions</label
+                                >{{ $t("All Menus And Permissions") }}</label
                             >
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                                 <div
@@ -308,7 +309,7 @@ onUnmounted(() => {
                                             :value="menu.id"
                                             v-model="form.menus"
                                         />
-                                        {{ menu.title }}
+                                        {{ $t(menu.title) }}
                                     </label>
 
                                     <div
@@ -340,9 +341,7 @@ onUnmounted(() => {
                                 :class="{ 'btn-spinner': form.processing }"
                                 :disabled="form.processing"
                             >
-                                <span>{{
-                                    form.processing ? "Processing..." : "Save"
-                                }}</span>
+                                <span>{{ $t(form.processing ? "Processing..." : "Save") }}</span>
                                 <span
                                     v-if="form.processing"
                                     class="spinner"
@@ -353,7 +352,7 @@ onUnmounted(() => {
                                 @click="resetForm"
                                 class="btn-danger"
                             >
-                                Cancel
+                                {{ $t("Cancel") }}
                             </button>
                         </div>
                     </form>

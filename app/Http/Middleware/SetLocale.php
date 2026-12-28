@@ -6,17 +6,16 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/** The language chosen with the switch in the header, remembered in a cookie. */
 class SetLocale
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
-     */
+    public const LOCALES = ['en', 'bn'];
+
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = session('locale', config('app.locale'));
-        app()->setLocale($locale);
+        $locale = $request->cookie('locale');
+
+        app()->setLocale(in_array($locale, self::LOCALES, true) ? $locale : config('app.locale'));
 
         return $next($request);
     }

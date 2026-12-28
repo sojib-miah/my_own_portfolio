@@ -69,7 +69,7 @@ const filteredLinks = computed(() => {
       <span
         v-else-if="!link.url"
         class="mb-1 mr-1 px-2 py-1 text-sm text-gray-400 border rounded cursor-default"
-        v-html="link.label"
+        v-html="$n(link.label)"
       />
 
       <!-- Active or Normal -->
@@ -81,8 +81,9 @@ const filteredLinks = computed(() => {
           'bg-indigo-500 text-white border-indigo-500': link.active,
           'text-gray-700 border-gray-300 hover:bg-gray-100': !link.active,
         }"
-        v-html="link.label"
-      />
+      >
+        <span v-html="$n(link.label)"></span>
+      </Link>
     </template>
   </div>
 </template>

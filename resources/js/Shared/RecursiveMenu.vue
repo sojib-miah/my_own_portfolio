@@ -45,7 +45,7 @@ onMounted(() => {
         >
             <div class="flex items-center gap-2">
                 <i :class="menu.icon"></i>
-                <span v-if="!collapsed">{{ menu.title }}</span>
+                <span v-if="!collapsed">{{ $t(menu.title) }}</span>
             </div>
 
             <i

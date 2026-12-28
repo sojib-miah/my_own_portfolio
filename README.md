@@ -1,88 +1,53 @@
-# Laravel + Vue + Inertia Project Setup
+# Md. Sojib Mia: portfolio
 
-This guide walks you through installing and running a Laravel project with Vue.js and Inertia.js.  
-Follow the steps carefully to get your environment up and running.
+Personal site with an admin panel. Laravel 13, Vue 3, Inertia 3, Vite 8.
 
-## Prerequisites
+## Requirements
 
-Make sure you have the following installed:
--   PHP >= 8.1
--   Composer
--   Node.js >= 18 & npm (or Yarn)
--   MySQL/PostgreSQL (or any supported DB)
--   Git
--   Laravel installer (optional)
+PHP 8.3+ (with `gd`), Composer, Node 22+, MySQL.
 
-## Installation Steps
+## Set up
 
-### 1. Clone the Repository
-
-git clone https://github.com/jobexpert242-boop/dynamic_admin.git
-</br>
-cd your-project
-
-## Install PHP Dependencies
-
+```bash
 composer install
-
-## Install Node Dependencies
-
-npm install
-
-## Environment Setup
-
-Copy .env.example to .env and configure your database and app settings:
-
-## bash
-
-cp .env.example .env
-
-## Generate App Key
-
+cp .env.example .env        # set the database and ADMIN_* values
 php artisan key:generate
-
-## change your database mysql and name
-
-## Run Migrations & Seeders
-
-php artisan migrate --seed
-
-## Storage Link
-
+php artisan migrate --seed  # prints the admin password if ADMIN_PASSWORD is empty
 php artisan storage:link
-
-## and Add your larave pusher app id and key 
-
-PUSHER_APP_ID=your app id </br>
-PUSHER_APP_KEY=your app key </br>
-PUSHER_APP_SECRET=your secret key </br>
-PUSHER_APP_CLUSTER=mt1 </br> </br>
-
-VITE_PUSHER_APP_KEY=your app key </br>
-VITE_PUSHER_APP_CLUSTER=mt1 </br>
-
--------
-
-## or comment your bootstrap.js file pusher code
-## and comment Notification.vue pusher code
-
------
-
-## for production
-
-npm run build
-
-## Build Frontend Assets
-
-npm run dev
-
-## Start the Development Server
-
-php artisan serve
-
-## or composer run dev for all start
-
+npm install
 composer run dev
+```
 
-## Admin login 
-/username Admin /Password Pa$$w0rd!
+The admin panel is at `/admin`. Everything on the public site is edited under **Portfolio**.
+
+## Projects from GitHub
+
+`php artisan portfolio:github` (or **Get repos from GitHub** on the admin Projects page) reads the account linked on the profile. Known projects get fresh dates and sizes. New repositories arrive as drafts, so write a summary and add a screenshot before you publish them. It also runs daily if the server's cron calls `php artisan schedule:run`.
+
+The starting list is `database/data/projects.json`, with screenshots in `public/images/work`.
+
+## Update a live site
+
+```bash
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan db:seed --class=PortfolioSeeder --force   # first time only; never overwrites content
+npm ci && npm run build
+php artisan optimize
+```
+
+Keep `CACHE_STORE=file` and `SESSION_DRIVER=file` (or Redis). Public pages then use no database connections.
+
+## How it is put together
+
+- `resources/js/site.js` and `resources/js/app.js` are separate bundles, so visitors never download admin code.
+- `app/Support/Portfolio.php` caches all public content. Saving anything in the admin panel clears it.
+- `resources/views/partials/first-screen.blade.php` paints the first screen before scripts load. Keep it in step with `Home.vue` and `Shelf.vue`.
+- English and Bangla: write the English text in the code (`$t("…")` in Vue, `__('…')` in PHP) and its Bangla in `resources/lang/bn.json` (public site) or `resources/lang/admin/bn.json` (admin panel). A test fails if one is missing. Bangla for projects, posts and the profile is typed in the admin forms.
+- Admin forms are described once, in `PortfolioController::resources()`.
+
+## Tests
+
+```bash
+php artisan test
+```

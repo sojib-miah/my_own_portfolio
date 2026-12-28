@@ -13,15 +13,19 @@ class RegisterController extends Controller
 {
     public function show()
     {
+        abort_unless(config('portfolio.allow_registration'), 404);
+
         if (Auth::check()) {
             return redirect()->route('admin.dashboard');
         }
-        
+
         return Inertia::render('Admin/Auth/Register');
     }
 
     public function store(Request $request)
     {
+        abort_unless(config('portfolio.allow_registration'), 404);
+
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
@@ -33,11 +37,10 @@ class RegisterController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'termes' => true,
         ]);
 
         auth()->login($user);
 
-        return redirect()->route('admin.dashboard')->with('status','Register SuccessFull!');
+        return redirect()->route('admin.dashboard')->with('status', __('Account created.'));
     }
 }
