@@ -1,0 +1,58 @@
+{
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2": {
+    "file": "assets/fa-brands-400-BfBXV7Mm.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2"
+  },
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-regular-400.woff2": {
+    "file": "assets/fa-regular-400-BVHPE7da.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-regular-400.woff2"
+  },
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2": {
+    "file": "assets/fa-solid-900-8GirhLYJ.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2"
+  },
+  "node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.woff2": {
+    "file": "assets/fa-v4compatibility-DnhYSyY-.woff2",
+    "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-B5QttJPC.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-D84h0io2.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "css": [
+      "assets/app-C-PV98Ak.css"
+    ],
+    "assets": [
+      "assets/hero-vIpT0q5G.svg",
+      "assets/sojib3-DJYNG5YW.png",
+      "assets/laptop-wMYGoBJ7.png",
+      "assets/glass-BJ0KEqS6.png"
+    ]
+  },
+  "storage/app/public/images/profile/glass.png": {
+    "file": "assets/glass-BJ0KEqS6.png",
+    "src": "storage/app/public/images/profile/glass.png"
+  },
+  "storage/app/public/images/profile/hero.svg": {
+    "file": "assets/hero-vIpT0q5G.svg",
+    "src": "storage/app/public/images/profile/hero.svg"
+  },
+  "storage/app/public/images/profile/laptop.png": {
+    "file": "assets/laptop-wMYGoBJ7.png",
+    "src": "storage/app/public/images/profile/laptop.png"
+  },
+  "storage/app/public/images/profile/sojib3.png": {
+    "file": "assets/sojib3-DJYNG5YW.png",
+    "src": "storage/app/public/images/profile/sojib3.png"
+  }
+}

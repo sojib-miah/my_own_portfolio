@@ -1,0 +1,4 @@
+[19-Dec-2025 13:47:25 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/comitsbd/sojib.comitsbd.com/routes/admin.php:22
+Stack trace:
+#0 {main}
+  thrown in /home/comitsbd/sojib.comitsbd.com/routes/admin.php on line 22
