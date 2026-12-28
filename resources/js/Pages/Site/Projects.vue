@@ -83,6 +83,7 @@ const clear = () => Object.assign(filters, { q: "", tool: "", type: "" });
             </button>
         </div>
 
+        <h2 class="skip">{{ $t("All projects") }}</h2>
         <TransitionGroup v-if="shown.length" tag="div" name="grid" class="grid">
             <ProjectCard v-for="project in shown" :key="project.slug" :project="project" />
         </TransitionGroup>

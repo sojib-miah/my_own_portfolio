@@ -16,11 +16,11 @@ const auth = props.auth || page.props.auth || {};
     <Dropdown>
         <template #default>
             <div class="flex items-center cursor-pointer group">
-                <span class="text-gray-700 group-hover:text-indigo-600">
+                <span class="max-sm:hidden text-gray-700 group-hover:text-indigo-600">
                     {{ auth.user?.name }}
                 </span>
                 <img :src="auth.user?.image ? `/storage/${auth.user.image}` : auth.avatar"
-                    class="w-10 h-10 rounded-full object-cover ml-2"
+                    class="w-10 h-10 rounded-full object-cover sm:ml-2"
                 />
                 <svg
                     class="w-5 h-5 ml-1 fill-gray-700 group-hover:fill-indigo-600"

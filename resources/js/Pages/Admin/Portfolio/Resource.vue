@@ -89,7 +89,7 @@ function remove(item) {
     <Layout>
         <Breadcrumb />
 
-        <form v-if="editing" class="bg-white shadow rounded p-6 border border-gray-300 max-w-3xl space-y-5" @submit.prevent="save">
+        <form v-if="editing" class="bg-white shadow rounded p-3 sm:p-6 border border-gray-300 max-w-3xl space-y-5" @submit.prevent="save">
             <h1 class="text-xl font-bold">{{ $t(editing.id ? "Edit" : "Add new") }}</h1>
 
             <component
@@ -134,8 +134,8 @@ function remove(item) {
             </div>
         </form>
 
-        <div v-else class="bg-white shadow rounded p-6 border border-gray-300">
-            <div class="flex justify-between items-center mb-4">
+        <div v-else class="bg-white shadow rounded p-3 sm:p-6 border border-gray-300">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
                 <h1 class="text-xl font-bold">{{ $t(title) }}</h1>
                 <div class="flex gap-3">
                     <button v-if="resource === 'projects'" type="button" class="border rounded px-3" :disabled="syncing" @click="syncGitHub">
@@ -146,7 +146,8 @@ function remove(item) {
             </div>
             <SearchFilter v-model="keyword" :placeholder="$t('Search…')" class="mb-4" @search="find" @reset="keyword = ''" />
             <p v-if="!items.data.length" class="text-gray-700">{{ search ? $t("Nothing matches “:query”.", { query: search }) : $t("Nothing here yet.") }}</p>
-            <table v-else class="min-w-full table-auto">
+            <div v-else class="overflow-x-auto">
+            <table class="min-w-full table-auto">
                 <thead class="bg-gray-100">
                     <tr>
                         <th class="px-4 py-3 text-left">{{ $t("Name") }}</th>
@@ -168,6 +169,7 @@ function remove(item) {
                     </tr>
                 </tbody>
             </table>
+            </div>
             <div v-if="items.data.length" class="flex flex-wrap items-center justify-between gap-3">
                 <p class="mt-4 text-sm text-gray-600">{{ $t('Showing :from to :to of :total', { from: items.from, to: items.to, total: items.total }) }}</p>
                 <Pagination :links="items.links" />

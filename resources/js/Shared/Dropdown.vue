@@ -11,7 +11,7 @@ function toggle(event) {
     const rect = triggerRef.value.getBoundingClientRect();
     position.value = {
       top: `${rect.bottom + window.scrollY}px`,
-      left: `${rect.left + window.scrollX}px`,
+      left: `${Math.max(8, Math.min(rect.left, document.documentElement.clientWidth - 200)) + window.scrollX}px`,
     };
   }
 }

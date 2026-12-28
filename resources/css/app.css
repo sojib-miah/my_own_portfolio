@@ -3,8 +3,6 @@
 
 @import "@fortawesome/fontawesome-free/css/all.css";
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
@@ -16,7 +14,16 @@
     unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC;
 }
 
+/* The admin panel's accent. Its classes say indigo or blue; the colours are set here once. */
 @theme {
+    --color-indigo-50: #f0f9e2;
+    --color-indigo-300: #bfe67a;
+    --color-indigo-500: #2c7a5f;
+    --color-indigo-600: #1f6b52;
+    --color-indigo-700: #1b5745;
+    --color-indigo-800: #12302a;
+    --color-blue-100: #e3f6c1;
+    --color-blue-600: #1f6b52;
     --font-robo: "Roboto", "Anek Bangla", sans-serif;
     --font-sans: "Roboto", "Anek Bangla", ui-sans-serif, system-ui, sans-serif;
 }
@@ -47,9 +54,6 @@ button {
 .form-error {
     @apply text-red-700 mt-1 text-sm;
 }
-.btn-indigo {
-    @apply px-2 py-1 text-sm border rounded hover:bg-indigo-700 focus:outline-none focus:ring focus:border-indigo-500;
-}
 .btn-spinner {
     opacity: 0.8;
     pointer-events: none;
@@ -72,11 +76,11 @@ button {
     @apply inline-block bg-blue-100 text-indigo-800 px-2 py-1 rounded text-xs mr-1 mb-1;
 }
 :root {
-    --sidebar-bg: #312e81;
+    --sidebar-bg: #12302a;
     --sidebar-text: #ffffff;
-    --btn-bg: #312e81;
+    --btn-bg: #1b5745;
     --btn-text: #ffffff;
-    --btn-hover: #282579;
+    --btn-hover: #12302a;
 }
 aside {
     background-color: var(--sidebar-bg);
@@ -226,13 +230,6 @@ body {
 .slide-leave-to {
     transform: translateX(100%);
     opacity: 0;
-}
-.accessibility-preview {
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.5rem;
 }
 .dark :is(.bg-gray-100, .bg-gray-50) {
     @apply bg-gray-800;

@@ -71,7 +71,7 @@ function remove(contact) {
                     <!-- <img :src="$page.props.auth.avatar" alt="Avatar" /> -->
                 </h1>
                 <div
-                    class="bg-white shadow rounded p-6 h-fit border border-gray-300"
+                    class="bg-white shadow rounded p-3 sm:p-6 h-fit border border-gray-300"
                 >
                     <div class="flex justify-between">
                         <h2 class="text-lg font-semibold mb-4 w-1/2">

@@ -2,18 +2,10 @@
 import { ref, onMounted, onBeforeUnmount, watch } from "vue";
 import { Editor, EditorContent } from "@tiptap/vue-3";
 import { StarterKit } from "@tiptap/starter-kit";
-import { Underline } from "@tiptap/extension-underline";
-import { Link } from "@tiptap/extension-link";
 import { TextAlign } from "@tiptap/extension-text-align";
-import { TextStyle } from "@tiptap/extension-text-style";
-import { Color } from "@tiptap/extension-color";
+import { Color, TextStyle } from "@tiptap/extension-text-style";
 import { Image } from "@tiptap/extension-image";
-import { Table } from "@tiptap/extension-table";
-import { TableRow } from "@tiptap/extension-table-row";
-import { TableCell } from "@tiptap/extension-table-cell";
-import { TableHeader } from "@tiptap/extension-table-header";
-import { Heading } from "@tiptap/extension-heading";
-import { CodeBlock } from "@tiptap/extension-code-block";
+import { TableKit } from "@tiptap/extension-table";
 import { t } from "@/lang";
 
 const props = defineProps({
@@ -29,24 +21,12 @@ onMounted(() => {
     editor.value = new Editor({
         content: props.modelValue || "",
         extensions: [
-            StarterKit.configure({
-                heading: false,
-                codeBlock: false,
-                link: false,
-                underline: false,
-            }),
-            Underline,
-            Link.configure({ openOnClick: false }),
+            StarterKit.configure({ heading: { levels: [1, 2, 3] }, link: { openOnClick: false } }),
             TextAlign.configure({ types: ["heading", "paragraph"] }),
             TextStyle,
             Color,
             Image,
-            Table.configure({ resizable: true }),
-            TableRow,
-            TableCell,
-            TableHeader,
-            Heading.configure({ levels: [1, 2, 3] }),
-            CodeBlock,
+            TableKit.configure({ table: { resizable: true } }),
         ],
         editorProps: {
             attributes: {
@@ -229,10 +209,14 @@ const toggleFullscreen = () => {
     cursor: pointer;
 }
 
+.toolbar input[type="file"] {
+    max-width: 100%;
+}
+
 .toolbar button.active-btn {
-    background: #2563eb;
-    color: white;
-    border-color: #1d4ed8;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border-color: var(--btn-bg);
 }
 
 .editor-content {

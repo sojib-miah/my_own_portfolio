@@ -13,7 +13,7 @@
   <transition name="slide">
     <div
       v-if="visible"
-      class="fixed top-0 right-0 h-full w-80 bg-white text-gray-900 shadow-xl z-50 p-6 overflow-auto"
+      class="fixed top-0 right-0 h-full w-80 max-w-full bg-white text-gray-900 shadow-xl z-50 p-6 overflow-auto"
       aria-labelledby="accessibility-title"
     >
       <div class="flex justify-between items-center mb-6">
@@ -121,16 +121,16 @@ const darkMode = ref(false)
 const fontSize = ref("text-base")
 const layout = ref("layout-default")
 
-const sidebarBg = ref("#312e81")
+const sidebarBg = ref("#12302a")
 const sidebarText = ref("#ffffff")
-const btnBg = ref("#312e81")
+const btnBg = ref("#1b5745")
 const btnText = ref("#ffffff")
-const btnHover = ref("#282579")
+const btnHover = ref("#12302a")
 
 const KEY_DARK = "accessibility:dark"
 const KEY_FONT = "accessibility:font"
 const KEY_LAYOUT = "accessibility:layout"
-const KEY_THEME = "accessibility:theme"
+const KEY_THEME = "accessibility:colors"
 
 const applyDarkMode = (val) => document.documentElement.classList.toggle("dark", !!val)
 const applyFontSize = (cls) => {
@@ -150,7 +150,7 @@ const updateTheme = () => {
   const theme = { sidebarBg: sidebarBg.value, sidebarText: sidebarText.value, btnBg: btnBg.value, btnText: btnText.value, btnHover: btnHover.value }
   localStorage.setItem(KEY_THEME, JSON.stringify(theme))
 }
-const resetTheme = () => { sidebarBg.value="#312e81"; sidebarText.value="#ffffff"; btnBg.value="#2563eb"; btnText.value="#ffffff"; btnHover.value="#1e40af"; updateTheme() }
+const resetTheme = () => { sidebarBg.value="#12302a"; sidebarText.value="#ffffff"; btnBg.value="#1b5745"; btnText.value="#ffffff"; btnHover.value="#12302a"; updateTheme() }
 const resetDefaults = () => { darkMode.value=false; fontSize.value="text-base"; layout.value="layout-default" }
 
 watch(darkMode,(val)=>{ applyDarkMode(val); localStorage.setItem(KEY_DARK, val?"true":"false") })
@@ -175,8 +175,8 @@ onMounted(()=>{
     btnBg.value=theme.btnBg
     btnText.value=theme.btnText
     btnHover.value=theme.btnHover
+    updateTheme()
   }
-  updateTheme()
 })
 
 const layoutButtonClass = (name) => `p-3 rounded border text-left transition ${layout.value===name?"border-indigo-500":"border-gray-300 dark:border-gray-600"}`

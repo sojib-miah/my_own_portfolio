@@ -132,13 +132,13 @@ onUnmounted(() => {
         />
         <Layout>
             <Breadcrumb />
-            <div class="flex justify-between gap-3 font-robo border border-gray-300 p-3 shadow-sm rounded">
+            <div class="flex flex-col xl:flex-row justify-between gap-3 font-robo border border-gray-300 p-2 sm:p-3 shadow-sm rounded">
                 <div
-                    class="bg-white shadow rounded p-6 w-2/3 h-fit border border-gray-300"
+                    class="bg-white shadow rounded p-3 sm:p-6 w-full min-w-0 xl:w-2/3 h-fit border border-gray-300"
                 >
-                    <div class="flex justify-between items-center mb-4">
-                        <h2 class="text-lg font-bold w-1/3"><i class="fa-solid fa-list"></i> {{ $t("All Users") }}</h2>
-                        <div class="w-2/3">
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-2 sm:items-center mb-4">
+                        <h2 class="text-lg font-bold sm:w-1/3"><i class="fa-solid fa-list"></i> {{ $t("All Users") }}</h2>
+                        <div class="w-full sm:w-2/3">
                             <SearchFilter
                                 v-model="search"
                                 :placeholder="animatedPlaceholder"
@@ -147,6 +147,7 @@ onUnmounted(() => {
                             />
                         </div>
                     </div>
+                    <div class="overflow-x-auto">
                     <table class="min-w-full table-auto border border-gray-400">
                         <thead class="bg-gray-100">
                             <tr>
@@ -226,12 +227,13 @@ onUnmounted(() => {
                             </tr>
                         </tbody>
                     </table>
+                    </div>
                     <Pagination :links="users.links" />
                 </div>
 
                 <!-- Right: Form -->
                 <div
-                    class="bg-white shadow rounded p-6 w-1/3 h-fit border border-gray-300"
+                    class="bg-white shadow rounded p-3 sm:p-6 w-full xl:w-1/3 h-fit border border-gray-300"
                 >
                     <h2 class="text-lg font-bold mb-4">
                     <i :class="selectedUser ? 'fa fa-pencil' : 'fa fa-plus'"></i>

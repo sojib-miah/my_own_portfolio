@@ -115,16 +115,16 @@ onUnmounted(() => {
         />
         <Layout>
             <Breadcrumb />
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 border border-gray-300 p-3 shadow-sm rounded">
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 border border-gray-300 p-3 shadow-sm rounded">
                 <!-- Permission List -->
                 <div
                     class="bg-white shadow rounded p-6 h-fit border border-gray-300"
                 >
-                    <div class="flex justify-between">
-                        <h2 class="text-lg font-semibold mb-4 w-1/2">
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-2">
+                        <h2 class="text-lg font-semibold mb-4 sm:w-1/2">
                            <i class="fa-solid fa-list"></i> {{ $t("All Permissions") }}
                         </h2>
-                        <div class="w-1/2">
+                        <div class="w-full sm:w-1/2">
                             <SearchFilter
                                 v-model="search"
                                 :placeholder="animatedPlaceholder"
@@ -133,6 +133,7 @@ onUnmounted(() => {
                             />
                         </div>
                     </div>
+                    <div class="overflow-x-auto">
                     <table
                         class="min-w-full table-auto border border-gray-400 bg-white rounded shadow"
                     >
@@ -173,6 +174,7 @@ onUnmounted(() => {
                             </tr>
                         </tbody>
                     </table>
+                    </div>
                     <Pagination :links="permissions.links" />
                 </div>
 

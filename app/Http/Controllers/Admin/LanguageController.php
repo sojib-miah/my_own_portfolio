@@ -11,6 +11,9 @@ class LanguageController extends Controller
     {
         abort_unless(in_array($locale, SetLocale::LOCALES, true), 404);
 
-        return back()->withCookie(cookie()->forever('locale', $locale));
+        // Without ?lang=, which would win over the cookie.
+        $back = preg_replace(['/([?&])lang=[^&#]*&?/', '/[?&]+(?=#|$)/'], ['$1', ''], url()->previous());
+
+        return redirect($back)->withCookie(cookie()->forever('locale', $locale));
     }
 }

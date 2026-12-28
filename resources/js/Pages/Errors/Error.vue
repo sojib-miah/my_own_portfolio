@@ -45,7 +45,7 @@ const message = computed(
 .error-code {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #bd2f26;
+    color: light-dark(#bd2f26, #ff9d92);
 }
 .error a {
     text-decoration: underline;

@@ -67,7 +67,7 @@ const breadcrumbs = computed(() => {
 
 <template>
     <nav
-        class="text-lg font-robo mb-4 text-gray-600 flex items-center gap-2"
+        class="text-lg font-robo mb-4 text-gray-600 flex flex-wrap items-center gap-2"
         :aria-label="$t('Breadcrumb')"
     >
         <Link href="/" class="hover:underline text-indigo-600">{{ $t("Home") }}</Link>
