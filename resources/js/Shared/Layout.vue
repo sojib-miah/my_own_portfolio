@@ -20,6 +20,7 @@ const props = defineProps({
 const menus = props.menus || page.props.menus || {};
 const currentYear = new Date().getFullYear();
 const collapsed = ref(false);
+const menuOpen = ref(false); // phones and tablets only; the sidebar is always there on wider screens
 const searchTerm = ref("");
 const animatedPlaceholder = ref("");
 
@@ -87,9 +88,18 @@ function newTab(e) {
     <div class="min-h-screen flex flex-col">
         <!-- Top Menu -->
         <header
-            class="bg-white border-b px-6 py-6 flex justify-between items-center"
+            class="bg-white border-b px-3 py-3 sm:px-6 lg:py-6 flex justify-between items-center gap-3"
         >
-            <h1 class="leading-none font-robo text-2xl font-bold text-black">
+            <button
+                type="button"
+                class="lg:hidden h-11 w-11 shrink-0 border rounded"
+                :aria-label="$t('Menu')"
+                :aria-expanded="menuOpen"
+                @click="menuOpen = true"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <h1 class="mr-auto min-w-0 leading-tight font-robo text-base sm:text-2xl font-bold text-black">
                 <Link :href="route('admin.dashboard')">
                     <img
                         v-if="$page.props.site?.logo"
@@ -108,7 +118,7 @@ function newTab(e) {
                 direction="horizontal"
             />
 
-            <div class="flex gap-5 items-center">
+            <div class="flex gap-2 sm:gap-5 items-center">
                 <Language />
                 <DarkModeToggle />
                 <Header />
@@ -117,12 +127,16 @@ function newTab(e) {
         </header>
 
         <div class="flex flex-1">
-            <!-- Left Sidebar -->
+            <div v-if="menuOpen" class="fixed inset-0 z-40 bg-black/40 lg:hidden" @click="menuOpen = false"></div>
+            <!-- Left Sidebar: a drawer below the lg width -->
             <aside
                 :class="[
-                    'text-white p-4 transition-all duration-300 border-r',
-                    collapsed ? 'w-30' : 'w-56',
+                    'text-white p-4 transition-all duration-300 border-r shrink-0',
+                    'max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-72 max-lg:max-w-[85vw] max-lg:overflow-y-auto',
+                    menuOpen ? '' : 'max-lg:invisible max-lg:-translate-x-full',
+                    collapsed ? 'lg:w-30' : 'lg:w-56',
                 ]"
+                @keydown.esc="menuOpen = false"
             >
                 <div class="relative w-full max-w-md mb-2">
                     <div
@@ -141,7 +155,7 @@ function newTab(e) {
                 </div>
 
                 <span
-                    class="rounded mb-2 flex justify-end items-end w-full cursor-w-resize"
+                    class="max-lg:hidden rounded mb-2 flex justify-end items-end w-full cursor-w-resize"
                     @click="collapsed = !collapsed"
                 >
                     <i
@@ -154,19 +168,19 @@ function newTab(e) {
                     :key="menu.id"
                     :menu="menu"
                     direction="vertical"
-                    :collapsed="collapsed"
+                    :collapsed="collapsed && !menuOpen"
                 />
             </aside>
 
             <!-- Main Content -->
-            <main class="flex-1 p-6 overflow-y-auto">
+            <main class="flex-1 min-w-0 p-3 sm:p-6">
                 <slot />
             </main>
         </div>
 
         <!-- Footer -->
         <footer
-            class="bg-white border-t px-6 py-4 flex justify-center items-center gap-10"
+            class="bg-white border-t px-6 py-4 flex flex-wrap justify-center items-center gap-x-10 gap-y-2"
         >
             <RecursiveMenu
                 v-for="menu in menus.footer"

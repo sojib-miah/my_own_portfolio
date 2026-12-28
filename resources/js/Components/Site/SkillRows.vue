@@ -10,7 +10,7 @@ defineProps({ skills: Array });
             <dt>{{ group.category }}</dt>
             <dd>
                 <template v-for="{ name, label, projects } in group.skills" :key="name">
-                    <Link v-if="projects" :href="`/projects?tool=${encodeURIComponent(name)}`" :aria-label="$t(':name, :count projects', { name: label, count: projects })">{{ label }}<sup>{{ $n(projects) }}</sup></Link>
+                    <Link v-if="projects" :href="`/projects?tool=${encodeURIComponent(name)}`" :title="$t(':count projects', { count: projects })">{{ label }}<sup>{{ $n(projects) }}</sup></Link>
                     <span v-else>{{ label }}</span>
                 </template>
             </dd>

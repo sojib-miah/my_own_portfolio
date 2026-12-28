@@ -1,10 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from "vue";
-import { fas } from "@fortawesome/free-solid-svg-icons";
-import { library } from "@fortawesome/fontawesome-svg-core";
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-
-library.add(...Object.values(fas));
+import iconNames from "virtual:icon-names";
 
 const props = defineProps({
     modelValue: String,
@@ -28,13 +24,7 @@ watch(showDropdown, (visible) => {
   }
 });
 
-// Filter valid icons
-const validIcons = Object.entries(fas)
-    .filter(([_, icon]) => icon.iconName)
-    .map(([_, icon]) => ({
-        name: icon.iconName,
-        class: `fas fa-${icon.iconName}`,
-    }));
+const validIcons = iconNames.map((name) => ({ name, class: `fas fa-${name}` }));
 
 // Filter icons based on search
 const iconList = computed(() => {
@@ -99,21 +89,10 @@ onBeforeUnmount(() => {
                     @click="selectIcon(icon.class)"
                     class="cursor-pointer text-center text-gray-700 hover:text-blue-600"
                 >
-                    <FontAwesomeIcon :icon="['fas', icon.name]" />
+                    <i :class="icon.class"></i>
                     <div class="text-xs mt-1 truncate">{{ icon.class }}</div>
                 </div>
             </div>
         </div>
     </div>
 </template>
-
-<style>
-/*<TextInput
-    id="order_by"
-    label="Order"
-    v-model="form.order_by"
-    :error="form.errors.order_by"
-    placeholder="Order number..."
-    @input="form.errors.order_by = null"
-/>*/
-</style>

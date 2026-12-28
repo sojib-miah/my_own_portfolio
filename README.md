@@ -36,13 +36,16 @@ npm ci && npm run build
 php artisan optimize
 ```
 
+Set `APP_URL` to the real https address, `APP_ENV=production` and `APP_DEBUG=false`. Turn on OPcache in the hosting's PHP settings; it makes pages about ten times faster.
+
 Keep `CACHE_STORE=file` and `SESSION_DRIVER=file` (or Redis). Public pages then use no database connections.
 
 ## How it is put together
 
 - `resources/js/site.js` and `resources/js/app.js` are separate bundles, so visitors never download admin code.
 - `app/Support/Portfolio.php` caches all public content. Saving anything in the admin panel clears it.
-- `resources/views/partials/first-screen.blade.php` paints the first screen before scripts load. Keep it in step with `Home.vue` and `Shelf.vue`.
+- `resources/views/partials/first-screen.blade.php` (home) and `page-text.blade.php` (other pages) put the text in the HTML itself, for the first paint and for search engines. Keep them in step with the Vue pages.
+- `app/Support/Seo.php` writes titles, descriptions, language links and structured data. The Bangla version of a page has its own address, `?lang=bn`.
 - English and Bangla: write the English text in the code (`$t("…")` in Vue, `__('…')` in PHP) and its Bangla in `resources/lang/bn.json` (public site) or `resources/lang/admin/bn.json` (admin panel). A test fails if one is missing. Bangla for projects, posts and the profile is typed in the admin forms.
 - Admin forms are described once, in `PortfolioController::resources()`.
 

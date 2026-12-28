@@ -72,7 +72,7 @@ const open = () => router.visit(route("notifications.index"));
             {{ $n(count) }}
         </span>
     </button>
-    <div role="status" class="fixed top-24 right-6 z-999">
+    <div role="status" class="fixed top-24 right-3 sm:right-6 max-w-[calc(100vw-1.5rem)] z-999">
         <button v-if="toast" type="button" class="bg-white text-gray-800 border border-gray-300 shadow-lg rounded px-4 py-3 text-left" @click="open">
             <i class="fa-solid fa-envelope text-indigo-600 mr-2"></i>{{ toast }}
         </button>

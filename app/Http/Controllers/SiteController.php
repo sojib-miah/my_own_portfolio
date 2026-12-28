@@ -55,7 +55,7 @@ class SiteController extends Controller
             'previous' => $count > 1 ? Arr::only($projects[($index - 1 + $count) % $count], ['title', 'slug']) : null,
             'next' => $count > 1 ? Arr::only($projects[($index + 1) % $count], ['title', 'slug']) : null,
             'related' => $related,
-            'meta' => ['title' => $project['title'], 'description' => $project['summary'], 'image' => $project['image']],
+            'meta' => ['title' => $project['title'], 'description' => $project['summary'].' '.__('Built with').': '.implode(', ', $project['stack']).'.', 'image' => $project['image']],
         ]);
     }
 
@@ -66,7 +66,7 @@ class SiteController extends Controller
         return Inertia::render('Site/About', [
             'experiences' => $data['experiences'],
             'skills' => $data['skills'],
-            'meta' => ['title' => __('About'), 'description' => $data['profile']['intro'] ?? ''],
+            'meta' => ['title' => __('About'), 'description' => $data['profile']['about'] ?? ''],
         ]);
     }
 
@@ -105,19 +105,22 @@ class SiteController extends Controller
     {
         $data = Portfolio::all();
 
-        $urls = [
-            route('home'), route('projects'), route('about'),
-            ...($data['posts'] ? [route('blog')] : []),
-            ...array_map(fn ($p) => route('work', $p['slug']), $data['projects']),
-            ...array_map(fn ($p) => route('post', $p['slug']), $data['posts']),
+        // Each page with the day it last changed.
+        $pages = [
+            [route('home'), $latest = max([null, ...array_column($data['projects'], 'pushed_on')])],
+            [route('projects'), $latest],
+            [route('about'), null],
+            ...($data['posts'] ? [[route('blog'), $data['posts'][0]['date']]] : []),
+            ...array_map(fn ($p) => [route('work', $p['slug']), $p['pushed_on']], $data['projects']),
+            ...array_map(fn ($p) => [route('post', $p['slug']), $p['date']], $data['posts']),
         ];
 
-        return response()->view('sitemap', ['urls' => $urls])->header('Content-Type', 'application/xml');
+        return response()->view('sitemap', ['pages' => $pages])->header('Content-Type', 'application/xml');
     }
 
     public function robots()
     {
-        return response("User-agent: *\nDisallow: /admin\n\nSitemap: ".route('sitemap')."\n")
+        return response("User-agent: *\nDisallow: /admin\nDisallow: /lang/\n\nSitemap: ".route('sitemap')."\n")
             ->header('Content-Type', 'text/plain');
     }
 

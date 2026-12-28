@@ -25,7 +25,7 @@ watch(keyword, (val) => {
 
 <template>
     <div
-        class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 w-full"
+        class="flex items-center justify-between gap-2 sm:gap-4 w-full"
     >
         <div class="relative w-full">
             <div
@@ -53,37 +53,3 @@ watch(keyword, (val) => {
         </div>
     </div>
 </template>
-
-<style>
-/*
-function fetchUsers() {
-    router.get(
-        "/admin/users",
-        { search: search.value },
-        { preserveState: true, replace: true }
-    );
-}
-function resetSearch() {
-    search.value = "";
-    router.get("/admin/users", {}, { preserveState: false, replace: true });
-}
-function highlight(text) {
-    const keyword = search.value.trim();
-    if (!keyword) return text;
-
-    const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const regex = new RegExp(`(${escapedKeyword})`, "gi");
-
-    return text.replace(
-        regex,
-        '<span class="bg-yellow-500">$1</span>'
-    );
-}
-<SearchFilter
-    v-model="search"
-    placeholder="Search Users..."
-    @search="fetchUsers"
-    @reset="resetSearch"
-/>
-*/
-</style>
